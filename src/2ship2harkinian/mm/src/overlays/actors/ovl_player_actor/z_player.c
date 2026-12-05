@@ -24,6 +24,8 @@ extern int MMVR_DisableHitPause(void);
 
 #include "global.h"
 #ifdef MMVR_ENABLE
+#include "2s2h/VR/SwordEquipment.h"
+#include "2s2h/VR/NativeHookshot.h"
 #include "2s2h/VR/NativeClimbing.h"
 #include "2s2h/VR/Carry.h"
 #include "2s2h/VR/FormAim.h"
@@ -4801,6 +4803,7 @@ void Player_UseItem(PlayState* play, Player* this, ItemId item) {
 
 #ifdef MMVR_ENABLE
 int MMVR_AttachCarryActor(PlayState* play,Player* this,Actor* actor) {
+    if (MMVR_HookshotPullActive(this)) return false;
     if (!actor || actor->init || !actor->update || actor->parent || this->heldActor ||
         this->transformation==PLAYER_FORM_DEKU || this->csAction!=PLAYER_CSACTION_NONE ||
         this->stateFlags1 & (PLAYER_STATE1_DEAD|PLAYER_STATE1_2000|PLAYER_STATE1_4000|PLAYER_STATE1_8000000|PLAYER_STATE1_200000|PLAYER_STATE1_CARRYING_ACTOR)) return false;
@@ -4818,12 +4821,19 @@ int MMVR_ItemPresentationActive(Player* p) {
         p->actionFunc==Player_Action_70 || p->actionFunc==Player_Action_ExchangeItem);
 }
 void MMVR_PlayerEquipSword(PlayState* play, Player* this, ItemId item) {
+    if (MMVR_HookshotPullActive(this)) return;
     // Damage owns the upper-body action until native recovery completes.
     if (this->stateFlags1 & PLAYER_STATE1_4000000) return;
     if (MMVR_ItemPresentationActive(this)) return;
     if ((this->transformation==PLAYER_FORM_FIERCE_DEITY ? item!=ITEM_SWORD_DEITY :
          this->transformation!=PLAYER_FORM_HUMAN || ((item < ITEM_SWORD_KOKIRI || item > ITEM_SWORD_GILDED) && item != ITEM_SWORD_GREAT_FAIRY)) ||
         this->itemAction != this->heldItemAction || (this->stateFlags1 & PLAYER_STATE1_8000000)) return;
+    if (this->transformation == PLAYER_FORM_HUMAN && item >= ITEM_SWORD_KOKIRI && item <= ITEM_SWORD_GILDED) {
+        // Wheel/holster/prop restoration may retain an older selected sword ID.
+        // Resolve both the held ID and action from current owned equipment.
+        item = MMVR_EquippedHumanSword();
+        if (item == ITEM_NONE) return;
+    }
     PlayerItemAction action = Player_ItemToItemAction(this, item);
     Player_DestroyHookshot(this);
     this->heldItemId = item;
@@ -4834,6 +4844,7 @@ void MMVR_PlayerEquipSword(PlayState* play, Player* this, ItemId item) {
     sPlayerHeldItemButtonIsHeldDown = false;
 }
 void MMVR_PlayerEquipEmptyBottle(PlayState* play,Player* this) {
+    if (MMVR_HookshotPullActive(this)) return;
     // Damage owns the upper-body action until native recovery completes.
     if (this->stateFlags1 & PLAYER_STATE1_4000000) return;
     if (MMVR_ItemPresentationActive(this)) return;
@@ -4845,6 +4856,7 @@ void MMVR_PlayerEquipEmptyBottle(PlayState* play,Player* this) {
     sPlayerUseHeldItem=false;sPlayerHeldItemButtonIsHeldDown=false;
 }
 int MMVR_PlayerReadyWheelItem(PlayState* play, Player* this, ItemId item) {
+    if (MMVR_HookshotPullActive(this)) return false;
     // Ready the native held model without requesting its one-shot use. In
     // particular, filled bottles must not drink, empty, or start an exchange.
     if (MMVR_ItemPresentationActive(this) || this->heldActor || this->itemAction != this->heldItemAction ||
@@ -4868,6 +4880,7 @@ int MMVR_PlayerReadyWheelItem(PlayState* play, Player* this, ItemId item) {
     return true;
 }
 void MMVR_PlayerEquipHookshot(PlayState* play,Player* this) {
+    if (MMVR_HookshotPullActive(this)) return;
     // Damage owns the upper-body action until native recovery completes.
     if (this->stateFlags1 & PLAYER_STATE1_4000000) return;
     if (this->heldActor || this->itemAction!=this->heldItemAction || this->transformation!=PLAYER_FORM_HUMAN) return;
@@ -4878,11 +4891,13 @@ void MMVR_PlayerEquipHookshot(PlayState* play,Player* this) {
     sPlayerUseHeldItem=false;sPlayerHeldItemButtonIsHeldDown=false;
 }
 int MMVR_UseHookshot(PlayState* play,Player* this) {
+    if (MMVR_HookshotPullActive(this)) return false;
     if (!MMVR_IndependentHookshot(this) || !MMVR_TrackedAimActive(play,this) || !this->heldActor || this->heldActor->id!=ACTOR_ARMS_HOOK || this->heldActor->init) return false;
     MMVR_UpdateHeldItem(play,this);
     return func_80831194(play,this);
 }
 void MMVR_PlayerEmptyHands(PlayState* play,Player* this) {
+    if (MMVR_HookshotPullActive(this)) return;
     // Damage owns the upper-body action until native recovery completes.
     if (this->stateFlags1 & PLAYER_STATE1_4000000) return;
     if (MMVR_ItemPresentationActive(this)) return;
@@ -4900,6 +4915,7 @@ void MMVR_PlayerEmptyHands(PlayState* play,Player* this) {
 // is -1. Restore that upper-body state before asking the native mask handler;
 // never clear unrelated dialogue, climbing, swimming, or cutscene locks.
 int MMVR_PreparePhysicalMask(PlayState* play, Player* this) {
+    if (MMVR_HookshotPullActive(this)) return false;
     if (this->stateFlags1 & PLAYER_STATE1_4000000) return false;
     if (this->actor.init || this->actionFunc == Player_Action_86 || this->actionFunc == Player_Action_87 ||
         this->actionFunc == Player_Action_89 || this->actionFunc == Player_Action_90 || MMVR_ItemPresentationActive(this) || this->heldActor)
@@ -4915,6 +4931,7 @@ int MMVR_PreparePhysicalMask(PlayState* play, Player* this) {
     return this->itemAction == this->heldItemAction;
 }
 int MMVR_ReadyThrowable(PlayState* play,Player* this,int item) {
+    if (MMVR_HookshotPullActive(this)) return false;
     const int supplied = play->sceneId == SCENE_BOWLING && CHECK_WEEKEVENTREG(WEEKEVENTREG_08_01) &&
         (item == ITEM_BOMB || item == ITEM_BOMBCHU) &&
         Player_GetItemOnButton(play, this, EQUIP_SLOT_B) == item;
@@ -4944,6 +4961,7 @@ int MMVR_ReadyThrowable(PlayState* play,Player* this,int item) {
     return this->heldActor!=NULL;
 }
 void MMVR_PlayerEquipBow(PlayState* play,Player* this,int item) {
+    if (MMVR_HookshotPullActive(this)) return;
     if (this->stateFlags1 & PLAYER_STATE1_4000000) return ;
     PlayerItemAction action=Player_ItemToItemAction(this,item);
     if (action<PLAYER_IA_BOW || action>PLAYER_IA_BOW_LIGHT || this->heldActor || this->itemAction!=this->heldItemAction ||
@@ -7757,6 +7775,7 @@ void func_80837C20(PlayState* play, Player* this) {
 void func_8083E2F4(Player* this, PlayState* play);
 void MMVR_PlayerEndTriggerClimb(PlayState* play, Player* this) { if(this->actionFunc==Player_Action_50)func_8083E2F4(this,play); }
 void MMVR_PlayerBeginTriggerClimb(PlayState* play, Player* this, CollisionPoly* wall, s32 bg) {
+    if (MMVR_HookshotPullActive(this)) return;
     Player_SetAction(play, this, Player_Action_50, 0);
     this->actor.wallPoly = wall;
     this->actor.wallBgId = bg;
@@ -11554,8 +11573,8 @@ void Player_StartMode_BlueWarp(PlayState* play, Player* this) {
 
 /**
  * Put the sword item in hand. If `playSfx` is true, the sword unsheathing sound will play.
- * Sword will depend on transformation, but due to improper carryover from OoT,
- * this will lead to OoB for goron, deku or human.
+ * VR Human Link uses his owned sword upgrade. Other forms retain the port's
+ * existing cutscene assignment (including its guard against OoT's OoB lookup).
  *
  * Note: This will not play an animation, the sword instantly appears in hand.
  *       It is expected that this function is called while an appropriate animation
@@ -11566,12 +11585,17 @@ void Player_PutSwordInHand(PlayState* play, Player* this, s32 playSfx) {
     ItemId swordItemId;
     //! @bug OoB read if player is goron, deku or human
     // 2S2H [Port] - Set item to kokiri sword instead of OOB behaviour
+#ifdef MMVR_ENABLE
+    if (this->transformation == PLAYER_FORM_HUMAN) {
+        swordItemId = MMVR_EquippedHumanSword();
+    } else
+#endif
     if (this->transformation >= 2) {
         swordItemId = ITEM_SWORD_KOKIRI;
     } else {
         swordItemId = sSwordItemIds[this->transformation];
     }
-    PlayerItemAction swordItemAction = sItemItemActions[swordItemId];
+    PlayerItemAction swordItemAction = swordItemId == ITEM_NONE ? PLAYER_IA_NONE : sItemItemActions[swordItemId];
     Player_DestroyHookshot(this);
     Player_DetachHeldActor(play, this);
 

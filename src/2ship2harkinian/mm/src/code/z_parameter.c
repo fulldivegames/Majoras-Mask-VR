@@ -7,6 +7,9 @@
 #endif
 #include "global.h"
 #ifdef MMVR_ENABLE
+#include "2s2h/VR/SwordEquipment.h"
+#endif
+#ifdef MMVR_ENABLE
 #include "visibility.h"
 #endif
 #include "PR/gs2dex.h"
@@ -4888,6 +4891,16 @@ void Inventory_UpdateDeitySwordEquip(PlayState* play) {
         }
     }
 
+#ifdef MMVR_ENABLE
+    // This init hook runs for normal and fast transformations, not only Deity.
+    // Repair normal sword assignments on return to Human without replacing a
+    // borrowed minigame item, an empty B slot, or a transformed form's ability.
+    if (GET_PLAYER_FORM == PLAYER_FORM_HUMAN &&
+        CUR_FORM_EQUIP(EQUIP_SLOT_B) >= ITEM_SWORD_KOKIRI &&
+        CUR_FORM_EQUIP(EQUIP_SLOT_B) <= ITEM_SWORD_GILDED) {
+        CUR_FORM_EQUIP(EQUIP_SLOT_B) = MMVR_EquippedHumanSword();
+    }
+#endif
     for (btn = EQUIP_SLOT_B; btn <= EQUIP_SLOT_B; btn++) {
         if ((GET_CUR_FORM_BTN_ITEM(btn) != ITEM_NONE) && (GET_CUR_FORM_BTN_ITEM(btn) != ITEM_FD)) {
             Interface_LoadItemIconImpl(play, btn);

@@ -12,7 +12,7 @@ static void NativeMotionPickupTest(PlayState* play,const Player& baseline,std::o
  log<<",\"motionSwords\":[";
  const ItemId swords[]={ITEM_SWORD_KOKIRI,ITEM_SWORD_RAZOR,ITEM_SWORD_GILDED,ITEM_SWORD_GREAT_FAIRY,ITEM_SWORD_DEITY};
  for(int w=0;w<5;++w)for(int hand=0;hand<2;++hand)for(int mode=0;mode<7;++mode){
-  prepare(w==4?PLAYER_FORM_FIERCE_DEITY:PLAYER_FORM_HUMAN);mmvr::GetSettings().Set(mmvr::Setting::FormFirstPerson,1);mmvr::GetSettings().Set(mmvr::Setting::SwordLeftHanded,1-hand);MMVR_PlayerEquipSword(play,p,swords[w]);f.epoch=40000+w*14+hand*7+mode;
+  prepare(w==4?PLAYER_FORM_FIERCE_DEITY:PLAYER_FORM_HUMAN);mmvr::GetSettings().Set(mmvr::Setting::FormFirstPerson,1);mmvr::GetSettings().Set(mmvr::Setting::SwordLeftHanded,1-hand);NativeEquipTestSword(play,p,swords[w]);f.epoch=40000+w*14+hand*7+mode;
   EnDekubaba enemy{};enemy.actor.id=ACTOR_EN_DEKUBABA;enemy.actor.update=EnDekubaba_Update;enemy.actor.world.pos=enemy.actor.home.pos={0,2000,0};EnDekubaba_Init(&enemy.actor,play);enemy.actor.colChkInfo.health=8;enemy.collider.base.colMaterial=COL_MATERIAL_HIT0;enemy.collider.base.acFlags&=~AC_HARD;
   float length=MMVR_NativeSwordLength(p)*.01f;for(auto& e:enemy.colliderElements){e.dim.worldSphere.center={(s16)(length-1),(s16)(w==4?2025:2022),0};e.dim.worldSphere.radius=2;e.base.acElemFlags|=ACELEM_ON;}
   int contacts=0;

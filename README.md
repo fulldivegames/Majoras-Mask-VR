@@ -7,9 +7,11 @@ Disclaimer: I don't want to hide the fact that I made this mod using Vibe coding
 
 One project for **Windows PCVR** and **standalone Meta Quest**. Choose the download for your platform.
 
-**Version 0.36 beta downloads:** [Windows PCVR ZIP](https://github.com/fulldivegames/Majoras-Mask-VR/releases/download/v0.36/MMVR-Windows-0.36.zip) | [Quest standalone APK](https://github.com/fulldivegames/Majoras-Mask-VR/releases/download/v0.36/MMVR-Quest-0.36.apk) | [Release Notes](https://github.com/fulldivegames/Majoras-Mask-VR/releases/tag/v0.36)
+**Version 0.37 beta downloads:** [Windows PCVR ZIP](https://github.com/fulldivegames/Majoras-Mask-VR/releases/download/v0.37/MMVR-Windows-0.37.zip) | [Quest standalone APK](https://github.com/fulldivegames/Majoras-Mask-VR/releases/download/v0.37/MMVR-Quest-0.37.apk) | [Release Notes](https://github.com/fulldivegames/Majoras-Mask-VR/releases/tag/v0.37)
 
-**Steam Frame: [Download APK](https://github.com/fulldivegames/Majoras-Mask-VR/releases/download/v0.36/MMVR-Steam-Frame-0.36-build281-startup3.apk) - V3 - Working: Limited testing done.**
+**v0.37:** Fixed sword restoration after transformations and item interruptions during hookshot pulls.
+
+**Steam Frame: [Download APK](https://github.com/fulldivegames/Majoras-Mask-VR/releases/download/v0.37/MMVR-Steam-Frame-0.37-build282.apk) - V3 - Working: Limited testing done.**
 
 **v0.36:** Bottle gestures, optional draw-hand bow aiming, Goron ladders, Zora water exits and mask/cutscene fixes. Wheel-selected bottles drink at your mouth and dump with an upside-down shake. Optional draw-hand aiming: Items > Bow and aiming.
 

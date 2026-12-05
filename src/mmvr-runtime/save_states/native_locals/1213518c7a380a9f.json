@@ -3,194 +3,194 @@
   "include": "1213518c7a380a9f.inc",
   "variables": [
     {
-      "name": "mmvr_local_6e31e2d9343d8146",
+      "name": "mmvr_local_30b5cb499c73a22c",
       "original": "D_8085D10C",
       "function": "Player_Door_Staircase",
-      "line": 7017,
-      "at": 298601
+      "line": 7035,
+      "at": 299547
     },
     {
-      "name": "mmvr_local_7919d67a6417dd8e",
+      "name": "mmvr_local_4831e1e6bb2a8675",
       "original": "D_8085D130",
       "function": "func_80836C70",
-      "line": 7366,
-      "at": 312359
+      "line": 7384,
+      "at": 313305
     },
     {
-      "name": "mmvr_local_ae291a820b2fdcfe",
+      "name": "mmvr_local_ffecb16de67700f6",
       "original": "D_8085D27C",
       "function": "func_8083F8A8",
-      "line": 10953,
-      "at": 464293
+      "line": 10972,
+      "at": 465287
     },
     {
-      "name": "mmvr_local_38805acc63c31903",
+      "name": "mmvr_local_a575c0028f085518",
       "original": "D_8085D288",
       "function": "func_8083F8A8",
-      "line": 10954,
-      "at": 464346
+      "line": 10973,
+      "at": 465340
     },
     {
-      "name": "mmvr_local_cfce8b095ae5c64e",
+      "name": "mmvr_local_629a35136112ec77",
       "original": "sSwordItemIds",
       "function": "Player_PutSwordInHand",
-      "line": 11565,
-      "at": 490642
+      "line": 11584,
+      "at": 491662
     },
     {
-      "name": "mmvr_local_d5d8615bc7781a9c",
+      "name": "mmvr_local_ed13c00b927da067",
       "original": "sPedestalPos",
       "function": "Player_StartMode_TimeTravel",
-      "line": 11590,
-      "at": 491545
+      "line": 11614,
+      "at": 492753
     },
     {
-      "name": "mmvr_local_dc212b9ea46fb553",
+      "name": "mmvr_local_97f079664ead75d7",
       "original": "sTatlSpawnPosOffset",
       "function": "Player_Init",
-      "line": 12007,
-      "at": 509922
+      "line": 12031,
+      "at": 511130
     },
     {
-      "name": "mmvr_local_2fad5a5817d40b37",
+      "name": "mmvr_local_d1e258c2b4913a51",
       "original": "D_8085D34C",
       "function": "Player_UpdateInterface",
-      "line": 12172,
-      "at": 516563
+      "line": 12196,
+      "at": 517771
     },
     {
-      "name": "mmvr_local_744ce1bd471c49b9",
+      "name": "mmvr_local_caeab475fff8d476",
       "original": "D_8085D354",
       "function": "Player_UpdateInterface",
-      "line": 12222,
-      "at": 519503
+      "line": 12246,
+      "at": 520711
     },
     {
-      "name": "mmvr_local_f89b5428a1f9af77",
+      "name": "mmvr_local_9283ff749d997de8",
       "original": "sInteractWallCheckOffset",
       "function": "Player_ProcessSceneCollision",
-      "line": 12435,
-      "at": 530350
+      "line": 12459,
+      "at": 531558
     },
     {
-      "name": "mmvr_local_e864164f38a9c128",
+      "name": "mmvr_local_fe88fc040b1ded10",
       "original": "sDogSpawnPos",
       "function": "Player_Update",
-      "line": 13677,
-      "at": 584857
+      "line": 13701,
+      "at": 586065
     },
     {
-      "name": "mmvr_local_c5a9e46d755998dd",
+      "name": "mmvr_local_1ac131e1733e1a00",
       "original": "D_8085D62C",
       "function": "Player_Action_35",
-      "line": 16901,
-      "at": 709334
+      "line": 16925,
+      "at": 710542
     },
     {
-      "name": "mmvr_local_6a4202469832808d",
+      "name": "mmvr_local_9876d82d2a79a2fd",
       "original": "D_8085D638",
       "function": "Player_Action_35",
-      "line": 16902,
-      "at": 709415
+      "line": 16926,
+      "at": 710623
     },
     {
-      "name": "mmvr_local_6bf79cb33e0351e4",
+      "name": "mmvr_local_a2f608acd70049c5",
       "original": "D_8085D644",
       "function": "Player_Action_35",
-      "line": 16903,
-      "at": 709496
+      "line": 16927,
+      "at": 710704
     },
     {
-      "name": "mmvr_local_3baee79e59bae683",
+      "name": "mmvr_local_3b18debdfff7369a",
       "original": "sJumpOffPedestalAnimSfxList",
       "function": "Player_Action_TimeTravelEnd",
-      "line": 18924,
-      "at": 795807
+      "line": 18948,
+      "at": 797015
     },
     {
-      "name": "mmvr_local_6eba36a8e008b322",
+      "name": "mmvr_local_b48b36724c5bd611",
       "original": "D_8085D7F8",
       "function": "Player_Action_70",
-      "line": 19227,
-      "at": 810311
+      "line": 19251,
+      "at": 811519
     },
     {
-      "name": "mmvr_local_c4d91ca004d42efa",
+      "name": "mmvr_local_b3d247992a11a01f",
       "original": "D_8085D804",
       "function": "Player_Action_70",
-      "line": 19228,
-      "at": 810369
+      "line": 19252,
+      "at": 811577
     },
     {
-      "name": "mmvr_local_06a7303df3292347",
+      "name": "mmvr_local_1350ce0e75073979",
       "original": "D_8085D80C",
       "function": "Player_Action_70",
-      "line": 19235,
-      "at": 810622
+      "line": 19259,
+      "at": 811830
     },
     {
-      "name": "mmvr_local_28cd51ef0207c0b2",
+      "name": "mmvr_local_f1ae8d08d3ccac75",
       "original": "D_8085D838",
       "function": "Player_Action_70",
-      "line": 19248,
-      "at": 811871
+      "line": 19272,
+      "at": 813079
     },
     {
-      "name": "mmvr_local_bfe491caa52b4d81",
+      "name": "mmvr_local_5a996fd800ab5c56",
       "original": "D_8085D918",
       "function": "func_80856110",
-      "line": 20275,
-      "at": 851372
+      "line": 20299,
+      "at": 852580
     },
     {
-      "name": "mmvr_local_e72f7e41c7853517",
+      "name": "mmvr_local_3059bc844b96fea0",
       "original": "D_8085D924",
       "function": "func_80856110",
-      "line": 20276,
-      "at": 851444
+      "line": 20300,
+      "at": 852652
     },
     {
-      "name": "mmvr_local_d0baa36e0187eb84",
+      "name": "mmvr_local_ec06437e3b47242f",
       "original": "D_8085D930",
       "function": "func_80856110",
-      "line": 20277,
-      "at": 851519
+      "line": 20301,
+      "at": 852727
     },
     {
-      "name": "mmvr_local_afb07bdbabce814d",
+      "name": "mmvr_local_870ab09a143d7075",
       "original": "D_8085D934",
       "function": "func_80856110",
-      "line": 20278,
-      "at": 851592
+      "line": 20302,
+      "at": 852800
     },
     {
-      "name": "mmvr_local_9ca162d456aecf5e",
+      "name": "mmvr_local_18d2c05bb42dd8f8",
       "original": "D_8085D940",
       "function": "func_808566C0",
-      "line": 20418,
-      "at": 856696
+      "line": 20442,
+      "at": 857904
     },
     {
-      "name": "mmvr_local_6f5baf3d8f965b1e",
+      "name": "mmvr_local_5e86134a82481884",
       "original": "D_8085D94C",
       "function": "func_808566C0",
-      "line": 20419,
-      "at": 856749
+      "line": 20443,
+      "at": 857957
     },
     {
-      "name": "mmvr_local_d867cdf5b0fa9711",
+      "name": "mmvr_local_e674770d04a0f6fc",
       "original": "D_8085D978",
       "function": "Player_Action_96",
-      "line": 21005,
-      "at": 879047
+      "line": 21029,
+      "at": 880255
     },
     {
-      "name": "mmvr_local_480766433ebb9757",
+      "name": "mmvr_local_c3e8abc87cdd3f01",
       "original": "D_8085D984",
       "function": "Player_Action_96",
-      "line": 21006,
-      "at": 879119
+      "line": 21030,
+      "at": 880327
     }
   ],
-  "sourceSha256": "6b29c9ed5c8398d4cac4237ee8ba4fb665345ce35288fc22ff13a673e16600fc"
+  "sourceSha256": "a61ddbc3b7a04640adcada9593cc7fbc16edff13024edfae84c97a7b433bcadf"
 }

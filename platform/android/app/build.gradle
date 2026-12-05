@@ -1,4 +1,14 @@
 plugins { id 'com.android.application' }
+def mmvrTarget = providers.gradleProperty('mmvrTarget').getOrElse('quest')
+if (!(mmvrTarget in ['quest', 'steamFrame'])) {
+ throw new GradleException("mmvrTarget must be quest or steamFrame")
+}
+def steamFrameBuild = mmvrTarget == 'steamFrame'
+if (steamFrameBuild) {
+ // Keep Frame intermediates and APKs separate so a Frame package cannot
+ // overwrite the ordinary Quest release output.
+ layout.buildDirectory.set(layout.projectDirectory.dir('build-steam-frame'))
+}
 // Match the actual native library configuration; public/missing config fails closed.
 def nativeCache = rootProject.file('../../build/android-quest/CMakeCache.txt')
 def privateTools = nativeCache.isFile() && nativeCache.getText('UTF-8').readLines().any { it == 'MMVR_LOCAL_TEST_TOOLS:BOOL=ON' }
@@ -12,9 +22,34 @@ android {
  namespace 'com.fulldivegames.majorasmaskvr'
  compileSdk 35
  buildToolsVersion '35.0.0'
- defaultConfig { buildConfigField 'boolean', 'MMVR_PRIVATE_TOOLS', privateTools.toString(); applicationId 'com.fulldivegames.majorasmaskvr'; testInstrumentationRunner 'com.fulldivegames.majorasmaskvr.RomImportInstrumentation'; minSdk 32; targetSdk 32; versionCode = Integer.parseInt((project.findProperty("mmvrBuild") ?: releaseInfo.build).toString()); versionName = (project.findProperty("mmvrVersion") ?: releaseInfo.version).toString(); ndk { abiFilters 'arm64-v8a' } }
+ defaultConfig {
+  buildConfigField 'boolean', 'MMVR_PRIVATE_TOOLS', privateTools.toString()
+  buildConfigField 'boolean', 'STEAM_FRAME', steamFrameBuild.toString()
+  applicationId steamFrameBuild ? 'com.fulldivegames.majorasmaskvr.steamframe' : 'com.fulldivegames.majorasmaskvr'
+  manifestPlaceholders = [
+   appLabel: steamFrameBuild ? "Majora's Mask VR - Steam Frame" : "Majora's Mask VR",
+   supportedDevices: steamFrameBuild ? '' : 'quest2|questpro|quest3|quest3s'
+  ]
+  testInstrumentationRunner 'com.fulldivegames.majorasmaskvr.RomImportInstrumentation'
+  minSdk steamFrameBuild ? 29 : 32
+  targetSdk steamFrameBuild ? 29 : 32
+  versionCode = Integer.parseInt((project.findProperty("mmvrBuild") ?: releaseInfo.build).toString())
+  versionName = (project.findProperty("mmvrVersion") ?: releaseInfo.version).toString()
+  ndk { abiFilters 'arm64-v8a' }
+ }
  signingConfigs { standalone { storeFile rootProject.file('../../toolchains/quest-signing/mmvr.jks'); storePassword signingProperties['storePassword']; keyAlias 'mmvr'; keyPassword signingProperties['storePassword'] } }
  buildTypes { release { signingConfig signingConfigs.standalone; minifyEnabled false; debuggable privateTools } }
- sourceSets { androidTest { jniLibs.srcDirs = ['../../../build/quest-tests/jniLibs'] }; main { java.srcDirs += ['../../../build/android-quest/_deps/sdl2-src/android-project/app/src/main/java']; jniLibs.srcDirs = ['../../../build/quest-package/jniLibs']; assets.srcDirs = ['../../../build/quest-package/assets'] } }
+ sourceSets { androidTest { jniLibs.srcDirs = ['../../../build/quest-tests/jniLibs'] }; main {
+  if (!steamFrameBuild) java.srcDirs += ['../../../build/android-quest/_deps/sdl2-src/android-project/app/src/main/java']
+  jniLibs.srcDirs = [steamFrameBuild ? '../../../build/steam-frame-package/jniLibs' : '../../../build/quest-package/jniLibs']
+  assets.srcDirs = ['../../../build/quest-package/assets']
+  if (steamFrameBuild) manifest.srcFile 'src/steamFrame/AndroidManifest.xml'
+ } }
  packaging { jniLibs { useLegacyPackaging = true } }
+ // Optional build-time launch audit; normal lint configuration is unaffected.
+ if (project.hasProperty('mmvrLaunchAudit')) {
+  lint { checkOnly += ['NewApi', 'InlinedApi', 'MissingClass', 'Instantiatable', 'ManifestTypo'] }
+ }
 }
+
+if (steamFrameBuild) apply from: rootProject.file('steam-frame/sdl-headless.gradle')

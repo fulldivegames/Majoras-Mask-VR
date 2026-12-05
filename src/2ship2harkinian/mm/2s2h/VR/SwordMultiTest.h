@@ -37,7 +37,7 @@ static void NativeSwordMultiTest(PlayState* play) {
     const ItemId weapons[]={ITEM_SWORD_KOKIRI,ITEM_SWORD_RAZOR,ITEM_SWORD_GILDED,ITEM_SWORD_GREAT_FAIRY};
     for(int size:{100,200}) for(int weapon=0;weapon<4;++weapon) {
         mmvr::GetSettings().Set(mmvr::Setting::SwordHitboxScale,float(size));
-        mmvrgame::ClearTracking();mmvrgame::ClearCombat();MMVR_PlayerEquipSword(play,p,weapons[weapon]);
+        mmvrgame::ClearTracking();mmvrgame::ClearCombat();NativeEquipTestSword(play,p,weapons[weapon]);
         EnDekubaba enemies[3]{};int contacts[3]{};
         for(int i=0;i<3;++i) {
             auto& e=enemies[i];e.actor.id=ACTOR_EN_DEKUBABA;e.actor.update=EnDekubaba_Update;
@@ -78,7 +78,7 @@ static void NativeSwordMultiTest(PlayState* play) {
     for (int hand=0; hand<2; ++hand) for (int weapon=0; weapon<4; ++weapon) {
         mmvr::GetSettings().Set(mmvr::Setting::SwordLeftHanded,hand);
         mmvrgame::ClearTracking();mmvrgame::ClearCombat();
-        MMVR_PlayerEquipSword(play,p,weapons[weapon]);
+        NativeEquipTestSword(play,p,weapons[weapon]);
         p->actor.bgCheckFlags |= BGCHECKFLAG_GROUND;
         gSaveContext.save.playerForm=PLAYER_FORM_HUMAN;
         CLEAR_WEEKEVENTREG(WEEKEVENTREG_09_80);CLEAR_WEEKEVENTREG(WEEKEVENTREG_23_20);
@@ -146,7 +146,7 @@ static void NativeSwordMultiTest(PlayState* play) {
     for(int hand=0;hand<2;++hand) for(int kind=0;kind<4;++kind) {
         mmvr::GetSettings().Set(mmvr::Setting::SwordLeftHanded,hand);
         mmvrgame::ClearTracking();mmvrgame::ClearCombat();
-        MMVR_PlayerEquipSword(play,p,ITEM_SWORD_KOKIRI);
+        NativeEquipTestSword(play,p,ITEM_SWORD_KOKIRI);
         p->stateFlags1=p->stateFlags2=p->stateFlags3=0;
         p->actor.floorHeight=1980;
         p->actor.bgCheckFlags=kind==3?0:BGCHECKFLAG_GROUND;

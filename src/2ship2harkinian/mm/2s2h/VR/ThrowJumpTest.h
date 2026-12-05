@@ -44,7 +44,7 @@ static void NativeThrowJumpTest(PlayState* play,const Player& baseline,std::ostr
  const int directions[]={PLAYER_STICK_DIR_NONE,PLAYER_STICK_DIR_FORWARD,PLAYER_STICK_DIR_LEFT,PLAYER_STICK_DIR_RIGHT,PLAYER_STICK_DIR_BACKWARD};
  for(int form:{PLAYER_FORM_HUMAN,PLAYER_FORM_ZORA})for(int i=0;i<5;++i){
   prepare();p->transformation=form;
-  if(form==PLAYER_FORM_HUMAN)MMVR_PlayerEquipSword(play,p,ITEM_SWORD_GILDED);
+  if(form==PLAYER_FORM_HUMAN)NativeEquipTestSword(play,p,ITEM_SWORD_GILDED);
   else {p->itemAction=p->heldItemAction=PLAYER_IA_NONE;p->heldItemId=ITEM_NONE;}
   p->stateFlags1|=PLAYER_STATE1_PARALLEL;p->actor.bgCheckFlags=BGCHECKFLAG_GROUND;
   p->controlStickDirections[p->controlStickDataIndex]=directions[i];sPlayerControlInput->press.button=BTN_A;sPlayerControlInput->cur.button=BTN_A|BTN_Z;
@@ -54,13 +54,13 @@ static void NativeThrowJumpTest(PlayState* play,const Player& baseline,std::ostr
   Player_Action_25(p,play);bool landed=p->actionFunc!=Player_Action_25&&p->actionFunc!=Player_Action_29;
   if(i||form!=PLAYER_FORM_HUMAN)log<<",";log<<"{\"form\":"<<form<<",\"direction\":"<<directions[i]<<",\"handled\":"<<handled<<",\"jumping\":"<<jumping<<",\"noAttack\":"<<noAttack<<",\"midairBlocked\":"<<midairBlocked<<",\"landed\":"<<landed<<"}";
  }
- prepare();MMVR_PlayerEquipSword(play,p,ITEM_SWORD_GILDED);p->actionFunc=Player_Action_29;p->meleeWeaponAnimation=127;p->actor.velocity.y=-2;p->stateFlags3|=PLAYER_STATE3_2;
+ prepare();NativeEquipTestSword(play,p,ITEM_SWORD_GILDED);p->actionFunc=Player_Action_29;p->meleeWeaponAnimation=127;p->actor.velocity.y=-2;p->stateFlags3|=PLAYER_STATE3_2;
  Player_Action_29(p,play);bool recovered=p->actionFunc==Player_Action_25&&p->actor.velocity.y==-2&&!(p->stateFlags3&PLAYER_STATE3_2);
  log<<"],\"jumpAttackRecovered\":"<<recovered;
  log<<",\"airborneSwordDamage\":[";
  for(int sword:{ITEM_SWORD_KOKIRI,ITEM_SWORD_RAZOR,ITEM_SWORD_GILDED,ITEM_SWORD_GREAT_FAIRY}){
   if(sword!=ITEM_SWORD_KOKIRI&&sword!=ITEM_SWORD_RAZOR&&sword!=ITEM_SWORD_GILDED&&sword!=ITEM_SWORD_GREAT_FAIRY)continue;
-  prepare();MMVR_PlayerEquipSword(play,p,(ItemId)sword);p->actor.bgCheckFlags|=BGCHECKFLAG_GROUND;MMVR_InitSwordDamage(p);int ground=p->meleeWeaponQuads[0].elem.atDmgInfo.damage;
+  prepare();NativeEquipTestSword(play,p,(ItemId)sword);p->actor.bgCheckFlags|=BGCHECKFLAG_GROUND;MMVR_InitSwordDamage(p);int ground=p->meleeWeaponQuads[0].elem.atDmgInfo.damage;
   p->actor.bgCheckFlags&=~BGCHECKFLAG_GROUND;p->actor.floorHeight=p->actor.world.pos.y-50;MMVR_InitSwordDamage(p);int airborne=p->meleeWeaponQuads[0].elem.atDmgInfo.damage;
   if(sword!=ITEM_SWORD_KOKIRI)log<<",";log<<"{\"sword\":"<<sword<<",\"ground\":"<<ground<<",\"air\":"<<airborne<<"}";
  }

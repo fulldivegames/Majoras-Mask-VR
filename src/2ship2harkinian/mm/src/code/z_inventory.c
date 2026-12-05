@@ -1,4 +1,7 @@
 #include "global.h"
+#ifdef MMVR_ENABLE
+#include "2s2h/VR/SwordEquipment.h"
+#endif
 #include "interface/parameter_static/parameter_static.h"
 #include "archives/icon_item_static/icon_item_static_yar.h"
 #include "archives/icon_item_24_static/icon_item_24_static_yar.h"
@@ -477,6 +480,14 @@ s32 Inventory_GetBtnBItem(PlayState* play) {
         return ITEM_NONE;
     } else if (gSaveContext.bButtonStatus == BTN_DISABLED) {
         return ITEM_NONE;
+#ifdef MMVR_ENABLE
+    } else if (GET_PLAYER_FORM == PLAYER_FORM_HUMAN &&
+               CUR_FORM_EQUIP(EQUIP_SLOT_B) >= ITEM_SWORD_KOKIRI &&
+               CUR_FORM_EQUIP(EQUIP_SLOT_B) <= ITEM_SWORD_GILDED) {
+        // A stale form reload/B assignment must not draw an obsolete upgrade.
+        // Bow/bomb minigames and the other forms' B attacks stay native.
+        return MMVR_EquippedHumanSword();
+#endif
     } else if (CUR_FORM_EQUIP(EQUIP_SLOT_B) == ITEM_NONE) {
         //! @bug "Weird B": If the B button is empty and there's a B do action text displaying, pressing B will use the
         //! item with the same id as the current do action. It's unclear what this code was originally intended for.

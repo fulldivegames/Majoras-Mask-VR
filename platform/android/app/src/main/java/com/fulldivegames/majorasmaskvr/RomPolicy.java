@@ -1,12 +1,11 @@
 package com.fulldivegames.majorasmaskvr;
 import java.io.*;
-import java.util.zip.CRC32C;
 /** Same supported revisions and whole-ROM CRC32C values as the desktop extractor. */
 public final class RomPolicy {
  private static int block(InputStream in,byte[] b)throws IOException{int n=0,k;while(n<b.length&&(k=in.read(b,n,b.length-n))!=-1){if(k==0)continue;n+=k;}return n;}
  public static String normalize(InputStream source,File output)throws IOException{
   if(source==null)throw new IOException("Cannot open selected ROM");
-  CRC32C crc=new CRC32C();long total=0;int mode=-1;long id=0;
+  RomCrc32c crc=new RomCrc32c();long total=0;int mode=-1;long id=0;
   try(DataInputStream in=new DataInputStream(new BufferedInputStream(source));FileOutputStream out=new FileOutputStream(output)){
    byte[] b=new byte[65536];int n;
    while((n=block(in,b))!=0){

@@ -120,7 +120,7 @@ static void NativeSavePropOwlTest(PlayState* play) {
         mmvrgame::ClearTracking();mmvrgame::ClearCombat();
         p->actor.world.pos={0,2000,0};p->stateFlags1=p->stateFlags2=p->stateFlags3=0;
         p->csAction=PLAYER_CSACTION_NONE;
-        MMVR_PlayerEquipSword(play,p,weapons[weapon]);
+        NativeEquipTestSword(play,p,weapons[weapon]);
         gSaveContext.save.saveInfo.playerData.owlActivationFlags=0;
         ObjWarpstone owl{};owl.dyna.actor.id=ACTOR_OBJ_WARPSTONE;
         owl.dyna.actor.params=owlId;owl.dyna.actor.csId=CS_ID_NONE;

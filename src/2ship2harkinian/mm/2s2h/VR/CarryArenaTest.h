@@ -3,6 +3,7 @@
 #include "Bombchu.h"
 #include "FormAim.h"
 #include "ItemUse.h"
+#include "TestSwordEquipment.h"
 extern "C" {
 void MMVR_PlayerEquipSword(PlayState*,Player*,ItemId);
 void Player_DestroyHookshot(Player*);
@@ -90,7 +91,7 @@ static CarryArenaResult NativeCarryArenaTest(PlayState* play,std::ostream& log){
    mmvr::GetSettings().Set(mmvr::Setting::SwordLeftHanded,left);int freeHand=bow==1?1-left:left;
    if(bow==2){gSaveContext.save.saveInfo.inventory.items[SLOT_HOOKSHOT]=ITEM_HOOKSHOT;mmvrgame::SelectItem(play,SLOT_HOOKSHOT,ITEM_HOOKSHOT);if(p->heldActor&&p->heldActor->init){p->heldActor->init(p->heldActor,play);p->heldActor->init=nullptr;}}
    else if(bow==1){gSaveContext.save.saveInfo.inventory.items[SLOT_BOW]=ITEM_BOW;mmvrgame::SelectItem(play,SLOT_BOW,ITEM_BOW);}
-   else MMVR_PlayerEquipSword(play,p,ITEM_SWORD_KOKIRI);
+   else NativeEquipTestSword(play,p,ITEM_SWORD_KOKIRI);
    f.epoch++;head.m[3][1]=f.head.position.y=0;double t=2300+left*10+bow*2+stow;
    for(int h=0;h<2;++h){f.triggers[h]=0;f.hands[h].position={0,(pot->cylinderCollider.dim.height*.5f-45)/40,-.75f};f.hands[h].orientation={0,0,0,1};f.handVelocity[h]={};}
    sample(t);sample(t+.01);pot->actor.update(&pot->actor,play);f.triggers[freeHand]=1;sample(t+.02);

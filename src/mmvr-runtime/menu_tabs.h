@@ -25,7 +25,7 @@ inline constexpr int AssignmentFirst = int(Setting::Count), ResetSettingsRow = A
                      DiagnosticExportRow = NativeOptionsRow + 1,
                      SetupGuideRow = NativeOptionsRow + 2,
                      ReleaseNotesFirstRow = NativeOptionsRow + 3,
-                     ReleaseNotesCount = 51,
+                     ReleaseNotesCount = 53,
                      SaveGameRow = ReleaseNotesFirstRow + ReleaseNotesCount,
                      SearchSettingsRow = SaveGameRow + 1,
                      MenuRows = SearchSettingsRow + 1;
@@ -91,6 +91,8 @@ struct MenuEntry {
 };
 // Explicit presentation order is independent of persistent setting IDs.
 inline constexpr MenuEntry OrderedMenu[] = {
+    { ReleaseNotesFirstRow + 51, 39 },
+    { ReleaseNotesFirstRow + 52, 39 },
     { ReleaseNotesFirstRow + 46, 39 },
     { ReleaseNotesFirstRow + 47, 39 },
     { ReleaseNotesFirstRow + 48, 39 },

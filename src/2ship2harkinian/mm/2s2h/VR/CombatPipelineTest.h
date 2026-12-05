@@ -56,7 +56,7 @@ static void NativeCombatPipeline(PlayState* play){
  for(int h=0;h<2;++h){frame.hands[h].orientation.w=frame.aims[h].orientation.w=1;frame.handValid[h]=frame.handTracked[h]=frame.aimValid[h]=true;}
  auto view=mmvr::YawPose(0,0,2045,0),head=mmvr::YawPose(0);
  for(int sword=0;sword<4;++sword)for(int miss=0;miss<2;++miss){
-  mmvrgame::ClearTracking();MMVR_PlayerEquipSword(play,p,swords[sword]);
+  mmvrgame::ClearTracking();NativeEquipTestSword(play,p,swords[sword]);
   EnDekubaba enemy{};enemy.actor.id=ACTOR_EN_DEKUBABA;enemy.actor.update=EnDekubaba_Update;enemy.actor.world.pos={0,2000,0};enemy.actor.home.pos=enemy.actor.world.pos;
   EnDekubaba_Init(&enemy.actor,play);enemy.actor.colChkInfo.health=8;enemy.collider.base.colMaterial=COL_MATERIAL_HIT0;enemy.collider.base.acFlags&=~AC_HARD;
   float length=MMVR_NativeSwordLength(p)*.01f;
@@ -102,7 +102,7 @@ static void NativeCombatPipeline(PlayState* play){
  grass.grassGroups[0].elements[1].flags=OBJ_GRASS_ELEM_REMOVED;
  ObjGrass_InitDraw(&grass,play);log<<bool((grass.grassGroups[0].flags&OBJ_GRASS_GROUP_DRAW)&&(grass.grassGroups[0].elements[0].flags&OBJ_GRASS_ELEM_DRAW)&&grass.grassGroups[0].elements[0].alpha==255&&!(grass.grassGroups[0].elements[1].flags&OBJ_GRASS_ELEM_DRAW));
  log<<",\"grassCut\":";
- mmvrgame::ClearTracking();MMVR_PlayerEquipSword(play,p,ITEM_SWORD_GILDED);
+ mmvrgame::ClearTracking();NativeEquipTestSword(play,p,ITEM_SWORD_GILDED);
  EnKusa bush{};bush.actor.id=ACTOR_EN_KUSA;bush.actor.update=EnKusa_Update;bush.actor.world.pos={0,0,0};EnKusa_Init(&bush.actor,play);
  bush.actor.world.pos={25,2020,0};bush.actor.xzDistToPlayer=25;bool grassCut=false;
  for(int sample=0;sample<100&&!grassCut;++sample){
@@ -267,7 +267,7 @@ static void NativeCombatPipeline(PlayState* play){
  for(int sword=0;sword<4;++sword)for(int left=0;left<2;++left){
   mmvrgame::ClearTracking();mmvr::GetSettings()=settings;mmvr::GetSettings().Set(mmvr::Setting::SwordLeftHanded,left);mmvr::GetSettings().Set(mmvr::Setting::PhysicalSword,1);
   p->heldActor=nullptr;p->stateFlags1=p->stateFlags2=p->stateFlags3=0;p->heldItemAction=p->itemAction=PLAYER_IA_NONE;
-  MMVR_PlayerEquipSword(play,p,swords[sword]);int hand=mmvr::SwordController(mmvr::GetSettings());
+  NativeEquipTestSword(play,p,swords[sword]);int hand=mmvr::SwordController(mmvr::GetSettings());
   auto point=[](const mmvr::Matrix& m,float x,float y){return Vec3f{x*m.m[0][0]+y*m.m[1][0]+m.m[3][0],x*m.m[0][1]+y*m.m[1][1]+m.m[3][1],x*m.m[0][2]+y*m.m[1][2]+m.m[3][2]};};
   frame.epoch=400+sword*2+left;frame.hands[hand].orientation={0,0,0,1};frame.hands[hand].position={0,-.45f,-.35f};
   frame.triggers[0]=frame.triggers[1]=frame.grips[0]=frame.grips[1]=0;

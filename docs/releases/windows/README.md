@@ -3,6 +3,8 @@ Full Motion Majora's Mask VR mod, made by Full Dive Games.
 
 Disclaimer: This is made using Vibe coding. I make no money from this mod, and I've put a lot of time and testing into making it polished, fun, and fully playable.
 
+**v0.37:** Fixed sword restoration after transformations and item interruptions during hookshot pulls.
+
 **v0.36:** Bottle gestures, optional draw-hand bow aiming, Goron ladders, Zora water exits, and mask/cutscene fixes. Save states remain disabled; use menu and owl saving.
 
 ## First installation
@@ -223,7 +225,7 @@ If the menu becomes unusable, close the game. On Windows, run **Recover VR setti
 Update downloads are verified before installation. Windows keeps rollback files and restores them if applying an update fails. Android uses its package installer so a failed installation keeps the installed app. Older incompatible state files are kept, rather than rewritten or deleted.
 
 ### World scale and reaching the floor
-With world scale enabled (the default for new settings), recenter while sitting or standing in your normal playing position. If your VR runtime supplies a calibrated floor, the game uses your eye-to-floor distance at recenter for every form. It does not change your boundary. If the runtime has no floor, set **Fallback floor-to-eye height** to your seated or standing eye height above the floor, then recenter. The default 100% form scales align the physical floor with the character’s floor; custom form world-size percentages intentionally change that relationship. Hands and held equipment retain their physical size.
+With world scale enabled (the default for new settings), recenter while sitting or standing in your normal playing position. If your VR runtime supplies a calibrated floor, the game uses your eye-to-floor distance at recenter for every form. It does not change your boundary. If the runtime has no floor, set **Fallback floor-to-eye height** to your seated or standing eye height above the floor, then recenter. The default 100% form scales align the physical floor with the characterâ€™s floor; custom form world-size percentages intentionally change that relationship. Hands and held equipment retain their physical size.
 
 
 ### More settings
@@ -239,7 +241,7 @@ Frame rate options: Uncapped, 120, 90, 80 or 72 FPS. Uncapped removes the game l
 
 Save before changing texture packs or mods; restart after changing enabled packs.
 
-Bow hand angles and holding-hand smoothing are under **Items → Bow and aiming**. The item wheel shows consumable counts. Release notes are under **System → Release notes**.
+Bow hand angles and holding-hand smoothing are under **Items â†’ Bow and aiming**. The item wheel shows consumable counts. Release notes are under **System â†’ Release notes**.
 
 **v0.26:** Save game is under System > Session and files. Persistent owl saves, pause-menu saving and remembered location default on for unconfigured settings. Combat has an optional target-centered lock-on orbit. 2Ship search also finds VR settings.
 

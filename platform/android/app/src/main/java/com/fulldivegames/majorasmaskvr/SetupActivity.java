@@ -42,6 +42,7 @@ public final class SetupActivity extends Activity {
    if(root()==null)throw new IOException("App storage unavailable");
    JSONObject bundled=new JSONObject(read(getAssets().open("bundled-assets.json")));
    for(String name:new String[]{"2ship.o2r","gamecontrollerdb.txt","version.json","update-feed.json"}){
+    if(BuildConfig.STEAM_FRAME&&"update-feed.json".equals(name))continue;
     File target=new File(root(),name);String wanted=bundled.getString(name);
     if("update-feed.json".equals(name)&&keepSelectedFeed(target))continue; // Preserve a selected feed; an unconfigured preview may adopt the bundled release feed.
     if(!target.isFile()||!sha(target).equals(wanted)){

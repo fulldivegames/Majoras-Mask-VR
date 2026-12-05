@@ -239,6 +239,7 @@ int ReadyWheelDrawId(PlayState* play) {
     }
 }
 void StowItem(PlayState* play) {
+    if (MMVR_HookshotPullActive(GET_PLAYER(play))) return;
     if (GET_PLAYER(play)->stateFlags1 & PLAYER_STATE1_4000000) return;
     if (MMVR_ItemPresentationActive(GET_PLAYER(play)) || NativeViewfinderActive(play) ||
         (!GET_PLAYER(play)->heldActor && GET_PLAYER(play)->itemAction != GET_PLAYER(play)->heldItemAction))
@@ -309,6 +310,10 @@ bool SelectItem(PlayState* play, int slot, int item) {
     auto* p = GET_PLAYER(play);
     if (!mmvr::FirstPersonRequested() || !mmvr::InputFocused())
         return false;
+    // Consume the UI request without mutating selection or queuing an action
+    // for landing. The native hook must retain its equipment and body owner.
+    if (MMVR_HookshotPullActive(p))
+        return true;
     const bool exchange = ExchangeItemContextActive(play);
     if ((MMVR_ItemPresentationActive(p) && !exchange) || NativeViewfinderActive(play))
         return true;

@@ -15,7 +15,7 @@ static void NativeSpinCombatTest(PlayState* play,const Player& baseline,std::ost
  log<<",\"chargedSpins\":[";
  for(int nativeHz:{20,30})for(int tier=1;tier<=2;++tier)for(int automatic=0;automatic<2;++automatic)for(int left=0;left<2;++left){
   *p=baseline;gSaveContext=save;*CONTROLLER1(&play->state)={};p->actor.world.pos={0,2000,0};p->actor.shape.rot={};p->stateFlags1=p->stateFlags2=p->stateFlags3=0;p->csAction=PLAYER_CSACTION_NONE;p->heldActor=nullptr;p->itemAction=p->heldItemAction=PLAYER_IA_NONE;p->actor.bgCheckFlags|=BGCHECKFLAG_GROUND;
-  mmvr::GetSettings().Set(mmvr::Setting::SpinChargeTime,tier==2?1.f:2.f);mmvr::GetSettings().Set(mmvr::Setting::SwordLeftHanded,left);mmvr::GetSettings().Set(mmvr::Setting::TriggerSpinTurn,automatic);mmvrgame::ClearTracking();MMVR_PlayerEquipSword(play,p,ITEM_SWORD_GILDED);
+  mmvr::GetSettings().Set(mmvr::Setting::SpinChargeTime,tier==2?1.f:2.f);mmvr::GetSettings().Set(mmvr::Setting::SwordLeftHanded,left);mmvr::GetSettings().Set(mmvr::Setting::TriggerSpinTurn,automatic);mmvrgame::ClearTracking();NativeEquipTestSword(play,p,ITEM_SWORD_GILDED);
   gSaveContext.save.saveInfo.playerData.isMagicAcquired=1;gSaveContext.save.saveInfo.playerData.magic=20;gSaveContext.magicState=MAGIC_STATE_IDLE;CLEAR_WEEKEVENTREG(WEEKEVENTREG_DRANK_CHATEAU_ROMANI);SET_WEEKEVENTREG(WEEKEVENTREG_RECEIVED_GREAT_SPIN_ATTACK);
   EnDekubaba enemy{};enemy.actor.id=ACTOR_EN_DEKUBABA;enemy.actor.update=EnDekubaba_Update;enemy.actor.world.pos={0,2000,0};enemy.actor.home.pos=enemy.actor.world.pos;
   EnDekubaba_Init(&enemy.actor,play);enemy.actor.colChkInfo.health=8;enemy.collider.base.colMaterial=COL_MATERIAL_HIT0;enemy.collider.base.acFlags&=~AC_HARD;

@@ -762,6 +762,10 @@ extern "C" void MMVR_BeforePlayUpdate(PlayState* play) {
     mmvrgame::ProcessMasks(play);
     MMVR_ProcessInteractions(play);
     int slot = mmvr::TakeSelectedSlot();
+    // Consume requests during native travel without changing even the assigned
+    // C slot, or replaying a selection/stow request after landing.
+    if (MMVR_HookshotPullActive(GET_PLAYER(play)))
+        return;
     const bool exchange = mmvrgame::ExchangePromptActive(play);
     if ((MMVR_ItemPresentationActive(GET_PLAYER(play)) && !exchange) || mmvrgame::NativeViewfinderActive(play))
         return;

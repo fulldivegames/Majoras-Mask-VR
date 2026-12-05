@@ -28,6 +28,7 @@ public final class QuestUpdater {
  void installationResult(String text){installing=false;status=text;}
  private File root(){return activity.getExternalFilesDir(null);}
  synchronized void request(boolean install){
+  if(BuildConfig.STEAM_FRAME){status="Steam Frame updates are installed manually; the Quest updater is disabled.";return;}
   if(busy||installing)return;
   if(pendingApk!=null){if(install)activity.runOnUiThread(this::installOrRequestPermission);return;}busy=true;
   new Thread(()->{try{run(install);}catch(Exception e){status="Update failed: "+e.getMessage();}finally{synchronized(this){busy=false;}}},"MMVR-update").start();

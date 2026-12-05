@@ -32,7 +32,7 @@ static void NativeWeaponReachTest(PlayState* play) {
             if(weapon==5) {
                 AMMO(ITEM_DEKU_STICK)=10;
                 p->heldItemAction=p->itemAction=PLAYER_IA_DEKU_STICK;p->heldItemId=ITEM_DEKU_STICK;p->unk_B0C=1;
-            } else MMVR_PlayerEquipSword(play,p,weapons[weapon]);
+            } else NativeEquipTestSword(play,p,weapons[weapon]);
             EnSt spider{};spider.actor.id=ACTOR_EN_ST;spider.actor.update=EnSt_Update;
             spider.actor.params=0x3F;spider.actor.world.pos={0,2000,0};spider.actor.home.pos=spider.actor.world.pos;
             EnSt_Init(&spider.actor,play);func_808A6A78(&spider,play);

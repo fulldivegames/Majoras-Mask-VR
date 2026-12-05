@@ -3,8 +3,31 @@ import org.libsdl.app.SDLActivity;
 public final class GameActivity extends SDLActivity {
  private QuestUpdater updater;
  private SaveTransfer saveTransfer;
+ private FrameStartup frameStartup;
+ private FrameSurface frameSurface;
+ static native void nativeFramePixels(int[] pixels,int generation);
+ static native void nativeFrameReady(String root)throws java.io.IOException;
+ static native void nativeFrameResumed(boolean resumed);
+ static native void nativeFrameStop();
  private static java.lang.ref.WeakReference<GameActivity> active=new java.lang.ref.WeakReference<>(null);
- @Override protected void onCreate(android.os.Bundle saved){updater=new QuestUpdater(this);saveTransfer=new SaveTransfer(this);active=new java.lang.ref.WeakReference<>(this);super.onCreate(saved);}
+ @Override protected void onCreate(android.os.Bundle saved){if(BuildConfig.STEAM_FRAME)FrameDiagnostics.install(this);updater=new QuestUpdater(this);saveTransfer=new SaveTransfer(this);active=new java.lang.ref.WeakReference<>(this);super.onCreate(saved);
+  if(BuildConfig.STEAM_FRAME)FrameDiagnostics.log(this,"SDL Activity created; libraries available="+!mBrokenLibraries);
+  if(BuildConfig.STEAM_FRAME&&!mBrokenLibraries){frameStartup=new FrameStartup(this);frameStartup.start();((FrameSurface)mSurface).ready();}
+ }
+ @Override protected org.libsdl.app.SDLSurface createSDLSurface(android.content.Context context){if(!BuildConfig.STEAM_FRAME)return super.createSDLSurface(context);frameSurface=new FrameSurface(context);return frameSurface;}
+ @Override protected String getMainFunction(){return BuildConfig.STEAM_FRAME?"MMVR_FrameMain":super.getMainFunction();}
+ @Override public void loadLibraries(){
+  if(!BuildConfig.STEAM_FRAME){super.loadLibraries();return;}
+  for(String library:getLibraries()){
+   FrameDiagnostics.log(this,"Loading "+library);
+   try{org.libsdl.app.SDL.loadLibrary(library,this);}
+   catch(UnsatisfiedLinkError|RuntimeException error){FrameDiagnostics.log(this,"Load failed: "+android.util.Log.getStackTraceString(error));throw error;}
+  }
+ }
+ public void onFrameInput(int direction,boolean select,int generation){runOnUiThread(()->{if(frameStartup!=null)frameStartup.input(direction,select,generation);});}
+ public void onFrameStarting(){runOnUiThread(()->{if(frameStartup!=null)frameStartup.starting();});}
+ public void onFrameError(String text){runOnUiThread(()->{android.util.Log.e("MMVR-Frame",text);new android.app.AlertDialog.Builder(this).setTitle("Majora's Mask VR startup").setMessage(text+"\nSee frame-startup.log in app files.").setPositiveButton("Close",(d,w)->finish()).setCancelable(false).show();});}
+ @Override public void onRequestPermissionsResult(int request,String[] permissions,int[] results){if(BuildConfig.STEAM_FRAME&&request==904){if(frameStartup!=null)frameStartup.permissionResult();return;}super.onRequestPermissionsResult(request,permissions,results);}
  // Android's 2D window focus is not OpenXR session focus. Start SDL while the
  // Activity is resumed; OpenXR FOCUSED/STOPPING still gates gameplay and actions.
  @Override public void onWindowFocusChanged(boolean hasFocus){super.onWindowFocusChanged(true);}
@@ -12,11 +35,14 @@ public final class GameActivity extends SDLActivity {
  // SDL first joins its game thread (including save/resource cleanup), then a full
  // activity close exits this app process. Headset sleep/onPause never takes this path.
  @Override protected void onDestroy(){
+  if(BuildConfig.STEAM_FRAME&&!mBrokenLibraries){nativeFrameStop();if(frameStartup!=null)frameStartup.close();}
   boolean finished=isFinishing()&&!isChangingConfigurations();
   super.onDestroy();
+  if(frameSurface!=null)frameSurface.close();
   if(finished){android.util.Log.i("MMVR-Lifecycle","Native game closed; ending process for a clean relaunch");android.os.Process.killProcess(android.os.Process.myPid());}
  }
- @Override protected void onResume(){super.onResume();if(updater!=null)updater.resumed();}
+ @Override protected void onResume(){super.onResume();if(BuildConfig.STEAM_FRAME&&!mBrokenLibraries)nativeFrameResumed(true);if(updater!=null)updater.resumed();}
+ @Override protected void onPause(){if(BuildConfig.STEAM_FRAME&&!mBrokenLibraries)nativeFrameResumed(false);super.onPause();}
  private final java.util.concurrent.atomic.AtomicBoolean packsRefreshing=new java.util.concurrent.atomic.AtomicBoolean();
  public void refreshMMVRPacks(){
   if(!packsRefreshing.compareAndSet(false,true))return;
@@ -86,6 +112,6 @@ public final class GameActivity extends SDLActivity {
  }
  static void updateResult(String text){GameActivity activity=active.get();if(activity!=null&&activity.updater!=null)activity.updater.installationResult(text);}
 
- @Override protected String[] getLibraries(){return new String[]{"c++_shared","SDL2","openxr_loader","2ship"};}
- @Override protected String getMainSharedObject(){return getApplicationInfo().nativeLibraryDir+"/lib2ship.so";}
+ @Override protected String[] getLibraries(){return BuildConfig.STEAM_FRAME?new String[]{"c++_shared","SDL2","openxr_loader","mmvr_frame_setup"}:new String[]{"c++_shared","SDL2","openxr_loader","2ship"};}
+ @Override protected String getMainSharedObject(){return getApplicationInfo().nativeLibraryDir+(BuildConfig.STEAM_FRAME?"/libmmvr_frame_setup.so":"/lib2ship.so");}
 }

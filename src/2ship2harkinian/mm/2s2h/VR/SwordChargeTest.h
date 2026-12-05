@@ -45,7 +45,7 @@ static void NativeSwordChargeTest(PlayState* play) {
             play->msgCtx.msgMode=MSGMODE_NONE;play->pauseCtx.state=PAUSE_STATE_OFF;play->csCtx.state=CS_STATE_IDLE;
             mmvr::GetSettings().Set(mmvr::Setting::SwordLeftHanded,left);
             mmvr::SetInputContext(true,false);mmvrgame::ClearTracking();
-            MMVR_PlayerEquipSword(play,player,swords[sword]);
+            NativeEquipTestSword(play,player,swords[sword]);
             gSaveContext.save.saveInfo.playerData.isMagicAcquired=1;
             gSaveContext.save.saveInfo.playerData.magic=20;gSaveContext.magicState=MAGIC_STATE_IDLE;
             if(great) SET_WEEKEVENTREG(WEEKEVENTREG_RECEIVED_GREAT_SPIN_ATTACK);

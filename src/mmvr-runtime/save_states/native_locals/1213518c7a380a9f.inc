@@ -24,6 +24,8 @@ extern int MMVR_DisableHitPause(void);
 
 #include "global.h"
 #ifdef MMVR_ENABLE
+#include "2s2h/VR/SwordEquipment.h"
+#include "2s2h/VR/NativeHookshot.h"
 #include "2s2h/VR/NativeClimbing.h"
 #include "2s2h/VR/Carry.h"
 #include "2s2h/VR/FormAim.h"
@@ -4801,6 +4803,7 @@ void Player_UseItem(PlayState* play, Player* this, ItemId item) {
 
 #ifdef MMVR_ENABLE
 int MMVR_AttachCarryActor(PlayState* play,Player* this,Actor* actor) {
+    if (MMVR_HookshotPullActive(this)) return false;
     if (!actor || actor->init || !actor->update || actor->parent || this->heldActor ||
         this->transformation==PLAYER_FORM_DEKU || this->csAction!=PLAYER_CSACTION_NONE ||
         this->stateFlags1 & (PLAYER_STATE1_DEAD|PLAYER_STATE1_2000|PLAYER_STATE1_4000|PLAYER_STATE1_8000000|PLAYER_STATE1_200000|PLAYER_STATE1_CARRYING_ACTOR)) return false;
@@ -4818,12 +4821,19 @@ int MMVR_ItemPresentationActive(Player* p) {
         p->actionFunc==Player_Action_70 || p->actionFunc==Player_Action_ExchangeItem);
 }
 void MMVR_PlayerEquipSword(PlayState* play, Player* this, ItemId item) {
+    if (MMVR_HookshotPullActive(this)) return;
     // Damage owns the upper-body action until native recovery completes.
     if (this->stateFlags1 & PLAYER_STATE1_4000000) return;
     if (MMVR_ItemPresentationActive(this)) return;
     if ((this->transformation==PLAYER_FORM_FIERCE_DEITY ? item!=ITEM_SWORD_DEITY :
          this->transformation!=PLAYER_FORM_HUMAN || ((item < ITEM_SWORD_KOKIRI || item > ITEM_SWORD_GILDED) && item != ITEM_SWORD_GREAT_FAIRY)) ||
         this->itemAction != this->heldItemAction || (this->stateFlags1 & PLAYER_STATE1_8000000)) return;
+    if (this->transformation == PLAYER_FORM_HUMAN && item >= ITEM_SWORD_KOKIRI && item <= ITEM_SWORD_GILDED) {
+        // Wheel/holster/prop restoration may retain an older selected sword ID.
+        // Resolve both the held ID and action from current owned equipment.
+        item = MMVR_EquippedHumanSword();
+        if (item == ITEM_NONE) return;
+    }
     PlayerItemAction action = Player_ItemToItemAction(this, item);
     Player_DestroyHookshot(this);
     this->heldItemId = item;
@@ -4834,6 +4844,7 @@ void MMVR_PlayerEquipSword(PlayState* play, Player* this, ItemId item) {
     sPlayerHeldItemButtonIsHeldDown = false;
 }
 void MMVR_PlayerEquipEmptyBottle(PlayState* play,Player* this) {
+    if (MMVR_HookshotPullActive(this)) return;
     // Damage owns the upper-body action until native recovery completes.
     if (this->stateFlags1 & PLAYER_STATE1_4000000) return;
     if (MMVR_ItemPresentationActive(this)) return;
@@ -4845,6 +4856,7 @@ void MMVR_PlayerEquipEmptyBottle(PlayState* play,Player* this) {
     sPlayerUseHeldItem=false;sPlayerHeldItemButtonIsHeldDown=false;
 }
 int MMVR_PlayerReadyWheelItem(PlayState* play, Player* this, ItemId item) {
+    if (MMVR_HookshotPullActive(this)) return false;
     // Ready the native held model without requesting its one-shot use. In
     // particular, filled bottles must not drink, empty, or start an exchange.
     if (MMVR_ItemPresentationActive(this) || this->heldActor || this->itemAction != this->heldItemAction ||
@@ -4868,6 +4880,7 @@ int MMVR_PlayerReadyWheelItem(PlayState* play, Player* this, ItemId item) {
     return true;
 }
 void MMVR_PlayerEquipHookshot(PlayState* play,Player* this) {
+    if (MMVR_HookshotPullActive(this)) return;
     // Damage owns the upper-body action until native recovery completes.
     if (this->stateFlags1 & PLAYER_STATE1_4000000) return;
     if (this->heldActor || this->itemAction!=this->heldItemAction || this->transformation!=PLAYER_FORM_HUMAN) return;
@@ -4878,11 +4891,13 @@ void MMVR_PlayerEquipHookshot(PlayState* play,Player* this) {
     sPlayerUseHeldItem=false;sPlayerHeldItemButtonIsHeldDown=false;
 }
 int MMVR_UseHookshot(PlayState* play,Player* this) {
+    if (MMVR_HookshotPullActive(this)) return false;
     if (!MMVR_IndependentHookshot(this) || !MMVR_TrackedAimActive(play,this) || !this->heldActor || this->heldActor->id!=ACTOR_ARMS_HOOK || this->heldActor->init) return false;
     MMVR_UpdateHeldItem(play,this);
     return func_80831194(play,this);
 }
 void MMVR_PlayerEmptyHands(PlayState* play,Player* this) {
+    if (MMVR_HookshotPullActive(this)) return;
     // Damage owns the upper-body action until native recovery completes.
     if (this->stateFlags1 & PLAYER_STATE1_4000000) return;
     if (MMVR_ItemPresentationActive(this)) return;
@@ -4900,6 +4915,7 @@ void MMVR_PlayerEmptyHands(PlayState* play,Player* this) {
 // is -1. Restore that upper-body state before asking the native mask handler;
 // never clear unrelated dialogue, climbing, swimming, or cutscene locks.
 int MMVR_PreparePhysicalMask(PlayState* play, Player* this) {
+    if (MMVR_HookshotPullActive(this)) return false;
     if (this->stateFlags1 & PLAYER_STATE1_4000000) return false;
     if (this->actor.init || this->actionFunc == Player_Action_86 || this->actionFunc == Player_Action_87 ||
         this->actionFunc == Player_Action_89 || this->actionFunc == Player_Action_90 || MMVR_ItemPresentationActive(this) || this->heldActor)
@@ -4915,6 +4931,7 @@ int MMVR_PreparePhysicalMask(PlayState* play, Player* this) {
     return this->itemAction == this->heldItemAction;
 }
 int MMVR_ReadyThrowable(PlayState* play,Player* this,int item) {
+    if (MMVR_HookshotPullActive(this)) return false;
     const int supplied = play->sceneId == SCENE_BOWLING && CHECK_WEEKEVENTREG(WEEKEVENTREG_08_01) &&
         (item == ITEM_BOMB || item == ITEM_BOMBCHU) &&
         Player_GetItemOnButton(play, this, EQUIP_SLOT_B) == item;
@@ -4944,6 +4961,7 @@ int MMVR_ReadyThrowable(PlayState* play,Player* this,int item) {
     return this->heldActor!=NULL;
 }
 void MMVR_PlayerEquipBow(PlayState* play,Player* this,int item) {
+    if (MMVR_HookshotPullActive(this)) return;
     if (this->stateFlags1 & PLAYER_STATE1_4000000) return ;
     PlayerItemAction action=Player_ItemToItemAction(this,item);
     if (action<PLAYER_IA_BOW || action>PLAYER_IA_BOW_LIGHT || this->heldActor || this->itemAction!=this->heldItemAction ||
@@ -7013,7 +7031,7 @@ s32 func_80835DF8(PlayState* play, Player* this, CollisionPoly** outPoly, s32* o
 /**
  * PLAYER_DOORTYPE_STAIRCASE: DoorSpiral
  */
-static Vec3f mmvr_local_6e31e2d9343d8146 = { 20.0f, 0.0f, 20.0f };
+static Vec3f mmvr_local_30b5cb499c73a22c = { 20.0f, 0.0f, 20.0f };
 void Player_Door_Staircase(PlayState* play, Player* this, Actor* door) {
     /* persistent local storage is declared above */
     DoorSpiral* doorStaircase = (DoorSpiral*)door;
@@ -7030,9 +7048,9 @@ void Player_Door_Staircase(PlayState* play, Player* this, Actor* door) {
     this->stateFlags1 |= PLAYER_STATE1_20000000;
     func_80835BF8(&doorStaircase->actor.world.pos, doorStaircase->actor.shape.rot.y, -140.0f, &this->unk_3A0);
 
-    mmvr_local_6e31e2d9343d8146.x = (this->doorDirection != 0) ? -400.0f : 400.0f;
-    mmvr_local_6e31e2d9343d8146.z = 200.0f;
-    Player_TranslateAndRotateY(this, &this->unk_3A0, &mmvr_local_6e31e2d9343d8146, &this->unk_3AC);
+    mmvr_local_30b5cb499c73a22c.x = (this->doorDirection != 0) ? -400.0f : 400.0f;
+    mmvr_local_30b5cb499c73a22c.z = 200.0f;
+    Player_TranslateAndRotateY(this, &this->unk_3A0, &mmvr_local_30b5cb499c73a22c, &this->unk_3AC);
 
     doorStaircase->shouldClimb = true;
 
@@ -7363,7 +7381,7 @@ void func_80836B3C(PlayState* play, Player* this, f32 arg2) {
     }
 }
 
-static Vec3f mmvr_local_7919d67a6417dd8e = { 0, 0, 0 };
+static Vec3f mmvr_local_4831e1e6bb2a8675 = { 0, 0, 0 };
 void func_80836C70(PlayState* play, Player* this, PlayerBodyPart bodyPartIndex) {
     /* persistent local storage is declared above */
     s32 i;
@@ -7374,8 +7392,8 @@ void func_80836C70(PlayState* play, Player* this, PlayerBodyPart bodyPartIndex) 
         velocity.x = Rand_CenteredFloat(4.0f);
         velocity.y = Rand_ZeroFloat(2.0f);
         velocity.z = Rand_CenteredFloat(4.0f);
-        mmvr_local_7919d67a6417dd8e.y = -0.2f;
-        EffectSsHahen_Spawn(play, &this->bodyPartsPos[bodyPartIndex], &velocity, &mmvr_local_7919d67a6417dd8e, 0, 10, OBJECT_LINK_NUTS,
+        mmvr_local_4831e1e6bb2a8675.y = -0.2f;
+        EffectSsHahen_Spawn(play, &this->bodyPartsPos[bodyPartIndex], &velocity, &mmvr_local_4831e1e6bb2a8675, 0, 10, OBJECT_LINK_NUTS,
                             16, object_link_nuts_DL_008860);
     }
 }
@@ -7759,6 +7777,7 @@ void func_80837C20(PlayState* play, Player* this) {
 void func_8083E2F4(Player* this, PlayState* play);
 void MMVR_PlayerEndTriggerClimb(PlayState* play, Player* this) { if(this->actionFunc==Player_Action_50)func_8083E2F4(this,play); }
 void MMVR_PlayerBeginTriggerClimb(PlayState* play, Player* this, CollisionPoly* wall, s32 bg) {
+    if (MMVR_HookshotPullActive(this)) return;
     Player_SetAction(play, this, Player_Action_50, 0);
     this->actor.wallPoly = wall;
     this->actor.wallBgId = bg;
@@ -10950,8 +10969,8 @@ void func_8083F828(Vec3f* arg0, Vec3f* arg1, f32 arg2, f32 arg3, f32 arg4) {
 Color_RGBA8 D_8085D26C = { 255, 255, 255, 255 };
 Vec3f D_8085D270 = { 0.0f, 0.04f, 0.0f };
 
-static Vec3f mmvr_local_ae291a820b2fdcfe = { 0.0f, 0.0f, 0.0f };
-static Vec3f mmvr_local_38805acc63c31903 = { 0.0f, 0.0f, 0.0f };
+static Vec3f mmvr_local_ffecb16de67700f6 = { 0.0f, 0.0f, 0.0f };
+static Vec3f mmvr_local_a575c0028f085518 = { 0.0f, 0.0f, 0.0f };
 s32 func_8083F8A8(PlayState* play, Player* this, f32 radius, s32 countMax, f32 randAccelWeight, s32 scale,
                   s32 scaleStep, s32 useLighting) {
     /* persistent local storage is declared above */
@@ -10965,9 +10984,9 @@ s32 func_8083F8A8(PlayState* play, Player* this, f32 radius, s32 countMax, f32 r
         count = (count >= ABS_ALT(countMax)) ? ABS_ALT(countMax) : count;
         for (i = 0; i < count; i++) {
             func_8083F828(&this->actor.world.pos, &pos, 0.0f, 40.0f, 10.0f);
-            mmvr_local_ae291a820b2fdcfe.x = Rand_CenteredFloat(3.0f);
-            mmvr_local_ae291a820b2fdcfe.z = Rand_CenteredFloat(3.0f);
-            EffectSsDust_Spawn(play, 0, &pos, &mmvr_local_ae291a820b2fdcfe, &D_8085D270, &D_8085D26C, &D_8085D26C, scale, scaleStep, 42,
+            mmvr_local_ffecb16de67700f6.x = Rand_CenteredFloat(3.0f);
+            mmvr_local_ffecb16de67700f6.z = Rand_CenteredFloat(3.0f);
+            EffectSsDust_Spawn(play, 0, &pos, &mmvr_local_ffecb16de67700f6, &D_8085D270, &D_8085D26C, &D_8085D26C, scale, scaleStep, 42,
                                0);
         }
 
@@ -10995,8 +11014,8 @@ s32 func_8083F8A8(PlayState* play, Player* this, f32 radius, s32 countMax, f32 r
             velocity.x = Rand_CenteredFloat(3.0f);
             velocity.y = Rand_ZeroFloat(2.0f);
             velocity.z = Rand_CenteredFloat(3.0f);
-            mmvr_local_38805acc63c31903.y = -0.1f;
-            EffectSsHahen_Spawn(play, &pos, &velocity, &mmvr_local_38805acc63c31903, 0, 0x96, 1, 0x10, gKakeraLeafTipDL);
+            mmvr_local_a575c0028f085518.y = -0.1f;
+            EffectSsHahen_Spawn(play, &pos, &velocity, &mmvr_local_a575c0028f085518, 0, 0x96, 1, 0x10, gKakeraLeafTipDL);
         }
     }
 
@@ -11558,25 +11577,30 @@ void Player_StartMode_BlueWarp(PlayState* play, Player* this) {
 
 /**
  * Put the sword item in hand. If `playSfx` is true, the sword unsheathing sound will play.
- * Sword will depend on transformation, but due to improper carryover from OoT,
- * this will lead to OoB for goron, deku or human.
+ * VR Human Link uses his owned sword upgrade. Other forms retain the port's
+ * existing cutscene assignment (including its guard against OoT's OoB lookup).
  *
  * Note: This will not play an animation, the sword instantly appears in hand.
  *       It is expected that this function is called while an appropriate animation
  *       is already playing, for example in a cutscene.
  */
-static u8 mmvr_local_cfce8b095ae5c64e[] = { ITEM_SWORD_RAZOR, ITEM_SWORD_KOKIRI };
+static u8 mmvr_local_629a35136112ec77[] = { ITEM_SWORD_RAZOR, ITEM_SWORD_KOKIRI };
 void Player_PutSwordInHand(PlayState* play, Player* this, s32 playSfx) {
     /* persistent local storage is declared above */
     ItemId swordItemId;
     //! @bug OoB read if player is goron, deku or human
     // 2S2H [Port] - Set item to kokiri sword instead of OOB behaviour
+#ifdef MMVR_ENABLE
+    if (this->transformation == PLAYER_FORM_HUMAN) {
+        swordItemId = MMVR_EquippedHumanSword();
+    } else
+#endif
     if (this->transformation >= 2) {
         swordItemId = ITEM_SWORD_KOKIRI;
     } else {
-        swordItemId = mmvr_local_cfce8b095ae5c64e[this->transformation];
+        swordItemId = mmvr_local_629a35136112ec77[this->transformation];
     }
-    PlayerItemAction swordItemAction = sItemItemActions[swordItemId];
+    PlayerItemAction swordItemAction = swordItemId == ITEM_NONE ? PLAYER_IA_NONE : sItemItemActions[swordItemId];
     Player_DestroyHookshot(this);
     Player_DetachHeldActor(play, this);
 
@@ -11591,14 +11615,14 @@ void Player_PutSwordInHand(PlayState* play, Player* this, s32 playSfx) {
     }
 }
 
-static Vec3f mmvr_local_d5d8615bc7781a9c = { -1.0f, 69.0f, 20.0f };
+static Vec3f mmvr_local_ed13c00b927da067 = { -1.0f, 69.0f, 20.0f };
 void Player_StartMode_TimeTravel(PlayState* play, Player* this) {
     /* persistent local storage is declared above */
 
     Player_SetAction(play, this, Player_Action_TimeTravelEnd, 0);
     this->stateFlags1 |= PLAYER_STATE1_20000000;
 
-    Math_Vec3f_Copy(&this->actor.world.pos, &mmvr_local_d5d8615bc7781a9c);
+    Math_Vec3f_Copy(&this->actor.world.pos, &mmvr_local_ed13c00b927da067);
     this->yaw = this->actor.shape.rot.y = -0x8000;
 
     // The start frame and end frame are both set to 0 so that that the animation is frozen.
@@ -11766,7 +11790,7 @@ Color_RGBA8 D_8085D338 = { 0, 0, 15, 100 };
 // sTireMarkOtherColor ?
 Color_RGBA8 D_8085D33C = { 0, 0, 0, 150 };
 
-static Vec3f mmvr_local_dc212b9ea46fb553 = { 0.0f, 50.0f, 0.0f };
+static Vec3f mmvr_local_97f079664ead75d7 = { 0.0f, 50.0f, 0.0f };
 void Player_Init(Actor* thisx, PlayState* play) {
     s32 pad;
     Player* this = (Player*)thisx;
@@ -12013,7 +12037,7 @@ void Player_Init(Actor* thisx, PlayState* play) {
         )) {
         /* persistent local storage is declared above */
 
-        this->tatlActor = Player_SpawnFairy(play, this, &this->actor.world.pos, &mmvr_local_dc212b9ea46fb553,
+        this->tatlActor = Player_SpawnFairy(play, this, &this->actor.world.pos, &mmvr_local_97f079664ead75d7,
                                             FAIRY_PARAMS(FAIRY_TYPE_0, false, 0));
 
         if (gSaveContext.dogParams != 0) {
@@ -12100,10 +12124,10 @@ void func_808425B4(Player* this) {
  *     - Do Action label on the A/B buttons
  *     - Tatl C-up icon for hints
  */
-static u8 mmvr_local_2fad5a5817d40b37[] = {
+static u8 mmvr_local_d1e258c2b4913a51[] = {
                 DO_ACTION_1, DO_ACTION_2, DO_ACTION_3, DO_ACTION_4, DO_ACTION_5, DO_ACTION_6, DO_ACTION_7, DO_ACTION_8,
             };
-static u8 mmvr_local_744ce1bd471c49b9[] = { DO_ACTION_1, DO_ACTION_2 };
+static u8 mmvr_local_caeab475fff8d476[] = { DO_ACTION_1, DO_ACTION_2 };
 void Player_UpdateInterface(PlayState* play, Player* this) {
     DoAction doActionB;
     s32 sp38;
@@ -12182,7 +12206,7 @@ void Player_UpdateInterface(PlayState* play, Player* this) {
         } else if (this->stateFlags3 & PLAYER_STATE3_200000) {
             /* persistent local storage is declared above */
 
-            doActionA = mmvr_local_2fad5a5817d40b37[this->remainingHopsCounter];
+            doActionA = mmvr_local_d1e258c2b4913a51[this->remainingHopsCounter];
         } else if ((!(this->stateFlags1 & PLAYER_STATE1_CARRYING_ACTOR) || (heldActor == NULL)) &&
                    (interactRangeActor != NULL) && (this->getItemId < GI_NONE)) {
             doActionA = DO_ACTION_OPEN;
@@ -12232,9 +12256,9 @@ void Player_UpdateInterface(PlayState* play, Player* this) {
             s32 var_v0;
 
             var_v0 = ((120.0f - this->actor.depthInWater) / 40.0f);
-            var_v0 = CLAMP(var_v0, 0, ARRAY_COUNT(mmvr_local_744ce1bd471c49b9) - 1);
+            var_v0 = CLAMP(var_v0, 0, ARRAY_COUNT(mmvr_local_caeab475fff8d476) - 1);
 
-            doActionA = mmvr_local_744ce1bd471c49b9[var_v0];
+            doActionA = mmvr_local_caeab475fff8d476[var_v0];
         } else if (this->stateFlags3 & PLAYER_STATE3_100) {
             doActionA = DO_ACTION_JUMP;
         } else if (this->stateFlags3 & PLAYER_STATE3_1000) {
@@ -12338,7 +12362,7 @@ s32 func_808430E0(Player* this) {
  * - Update information for ledge climbing
  * - Calculate floor poly angles
  */
-static Vec3f mmvr_local_f89b5428a1f9af77 = { 0.0f, 0.0f, 0.0f };
+static Vec3f mmvr_local_9283ff749d997de8 = { 0.0f, 0.0f, 0.0f };
 void Player_ProcessSceneCollision(PlayState* play, Player* this) {
     u8 nextLedgeClimbType = PLAYER_LEDGE_CLIMB_NONE;
     CollisionPoly* floorPoly;
@@ -12448,10 +12472,10 @@ void Player_ProcessSceneCollision(PlayState* play, Player* this) {
         s16 yawDiff;
         s32 pad;
 
-        mmvr_local_f89b5428a1f9af77.y = 178.0f * 0.1f;
-        mmvr_local_f89b5428a1f9af77.z = this->ageProperties->wallCheckRadius + 10.0f;
+        mmvr_local_9283ff749d997de8.y = 178.0f * 0.1f;
+        mmvr_local_9283ff749d997de8.z = this->ageProperties->wallCheckRadius + 10.0f;
 
-        if (Player_PosVsWallLineTest(play, this, &mmvr_local_f89b5428a1f9af77, &wallPoly, &wallBgId,
+        if (Player_PosVsWallLineTest(play, this, &mmvr_local_9283ff749d997de8, &wallPoly, &wallBgId,
                                      &sInteractWallCheckResult)) {
             this->actor.bgCheckFlags |= BGCHECKFLAG_PLAYER_WALL_INTERACT;
 
@@ -12515,9 +12539,9 @@ void Player_ProcessSceneCollision(PlayState* play, Player* this) {
                                                &this->actor)) {
                     this->yDistToLedge = LEDGE_DIST_MAX;
                 } else {
-                    mmvr_local_f89b5428a1f9af77.y = (ledgePosY + 5.0f) - this->actor.world.pos.y;
+                    mmvr_local_9283ff749d997de8.y = (ledgePosY + 5.0f) - this->actor.world.pos.y;
 
-                    if (Player_PosVsWallLineTest(play, this, &mmvr_local_f89b5428a1f9af77, &poly, &bgId,
+                    if (Player_PosVsWallLineTest(play, this, &mmvr_local_9283ff749d997de8, &poly, &bgId,
                                                  &sInteractWallCheckResult) &&
                         (wallYawDiff = (s32)(this->actor.wallYaw - Math_Atan2S_XY(poly->normal.z, poly->normal.x)),
                          ABS_ALT(wallYawDiff) < 0x4000) &&
@@ -13683,7 +13707,7 @@ static void Player_TryStartDekuPhysicalSpin(PlayState* play, Player* player) {
 }
 #endif
 
-static Vec3f mmvr_local_e864164f38a9c128;
+static Vec3f mmvr_local_fe88fc040b1ded10;
 void Player_Update(Actor* thisx, PlayState* play) {
     /* persistent local storage is declared above */
     Player* this = (Player*)thisx;
@@ -13708,11 +13732,11 @@ void Player_Update(Actor* thisx, PlayState* play) {
             Actor* dog;
 
             gSaveContext.dogParams &= (u16)~0x8000;
-            Player_TranslateAndRotateY(this, &this->actor.world.pos, &D_8085D41C, &mmvr_local_e864164f38a9c128);
+            Player_TranslateAndRotateY(this, &this->actor.world.pos, &D_8085D41C, &mmvr_local_fe88fc040b1ded10);
 
             dogParams = gSaveContext.dogParams;
 
-            dog = Actor_Spawn(&play->actorCtx, play, ACTOR_EN_DG, mmvr_local_e864164f38a9c128.x, mmvr_local_e864164f38a9c128.y, mmvr_local_e864164f38a9c128.z, 0,
+            dog = Actor_Spawn(&play->actorCtx, play, ACTOR_EN_DG, mmvr_local_fe88fc040b1ded10.x, mmvr_local_fe88fc040b1ded10.y, mmvr_local_fe88fc040b1ded10.z, 0,
                               this->actor.shape.rot.y, 0, dogParams | 0x8000);
             if (dog != NULL) {
                 dog->room = -1;
@@ -16827,9 +16851,9 @@ void Player_Action_WaitForPutAway(Player* this, PlayState* play) {
     }
 }
 
-static Vec3f mmvr_local_c5a9e46d755998dd = { 0.0f, 0.0f, 0.0f };
-static Vec3f mmvr_local_6a4202469832808d = { 0.0f, 0.0f, 0.0f };
-static Vec3f mmvr_local_6bf79cb33e0351e4 = { 0.0f, 0.0f, 0.0f };
+static Vec3f mmvr_local_1ac131e1733e1a00 = { 0.0f, 0.0f, 0.0f };
+static Vec3f mmvr_local_9876d82d2a79a2fd = { 0.0f, 0.0f, 0.0f };
+static Vec3f mmvr_local_a2f608acd70049c5 = { 0.0f, 0.0f, 0.0f };
 void Player_Action_35(Player* this, PlayState* play) {
     if (!Player_ActionHandler_13(this, play)) {
         if ((this->stateFlags3 & PLAYER_STATE3_10) && !(this->actor.bgCheckFlags & BGCHECKFLAG_GROUND)) {
@@ -16929,9 +16953,9 @@ void Player_Action_35(Player* this, PlayState* play) {
 
                                 this->actor.shape.rot.y = ((((temp_v1_4->rotY >> 7) & 0x1FF) / 180.0f) * 0x8000);
 
-                                mmvr_local_c5a9e46d755998dd.x = (this->doorDirection != 0) ? -120.0f : 120.0f;
-                                mmvr_local_c5a9e46d755998dd.y = (this->doorDirection != 0) ? -75.0f : 75.0f;
-                                mmvr_local_c5a9e46d755998dd.z = -240.0f;
+                                mmvr_local_1ac131e1733e1a00.x = (this->doorDirection != 0) ? -120.0f : 120.0f;
+                                mmvr_local_1ac131e1733e1a00.y = (this->doorDirection != 0) ? -75.0f : 75.0f;
+                                mmvr_local_1ac131e1733e1a00.z = -240.0f;
                                 if (this->doorDirection != 0) {
                                     Camera_ChangeDoorCam(play->cameraPtrs[0], &this->actor, -2, 0.0f,
                                                          temp_v1_4->pos.x + 0x32, temp_v1_4->pos.y + 0x5F,
@@ -16942,14 +16966,14 @@ void Player_Action_35(Player* this, PlayState* play) {
                                                          temp_v1_4->pos.z - 0x32);
                                 }
 
-                                Player_TranslateAndRotateY(this, &this->actor.world.pos, &mmvr_local_c5a9e46d755998dd,
+                                Player_TranslateAndRotateY(this, &this->actor.world.pos, &mmvr_local_1ac131e1733e1a00,
                                                            &this->actor.world.pos);
 
-                                mmvr_local_6a4202469832808d.x = (this->doorDirection != 0) ? 130.0f : -130.0f;
-                                mmvr_local_6a4202469832808d.z = 160.0f;
-                                Player_TranslateAndRotateY(this, &this->actor.world.pos, &mmvr_local_6a4202469832808d, &this->unk_3A0);
-                                mmvr_local_6bf79cb33e0351e4.z = 160.0f;
-                                Player_TranslateAndRotateY(this, &this->unk_3A0, &mmvr_local_6bf79cb33e0351e4, &this->unk_3AC);
+                                mmvr_local_9876d82d2a79a2fd.x = (this->doorDirection != 0) ? 130.0f : -130.0f;
+                                mmvr_local_9876d82d2a79a2fd.z = 160.0f;
+                                Player_TranslateAndRotateY(this, &this->actor.world.pos, &mmvr_local_9876d82d2a79a2fd, &this->unk_3A0);
+                                mmvr_local_a2f608acd70049c5.z = 160.0f;
+                                Player_TranslateAndRotateY(this, &this->unk_3A0, &mmvr_local_a2f608acd70049c5, &this->unk_3AC);
 
                                 this->actor.shape.rot.y += (this->doorDirection != 0) ? 0x4000 : -0x4000;
                                 this->av1.actionVar1 = 0;
@@ -18918,7 +18942,7 @@ void Player_Action_65(Player* this, PlayState* play) {
     }
 }
 
-static AnimSfxEntry mmvr_local_3baee79e59bae683[] = {
+static AnimSfxEntry mmvr_local_3b18debdfff7369a[] = {
             ANIMSFX(ANIMSFX_TYPE_VOICE, 5, NA_SE_VO_LI_AUTO_JUMP, CONTINUE),
             ANIMSFX(ANIMSFX_TYPE_FLOOR_LAND, 15, NA_SE_NONE, STOP),
         };
@@ -18941,7 +18965,7 @@ void Player_Action_TimeTravelEnd(Player* this, PlayState* play) {
     } else if (this->transformation != PLAYER_FORM_FIERCE_DEITY) {
         /* persistent local storage is declared above */
 
-        Player_PlayAnimSfx(this, mmvr_local_3baee79e59bae683);
+        Player_PlayAnimSfx(this, mmvr_local_3b18debdfff7369a);
     } else {
         func_808484CC(this);
     }
@@ -19238,15 +19262,15 @@ void Player_Action_69(Player* this, PlayState* play) {
     }
 }
 
-static Vec3f mmvr_local_6eba36a8e008b322 = { 10.0f, 268 * 0.1f, 30.0f };
-static s8 mmvr_local_c4d91ca004d42efa[PLAYER_FORM_MAX] = {
+static Vec3f mmvr_local_b48b36724c5bd611 = { 10.0f, 268 * 0.1f, 30.0f };
+static s8 mmvr_local_b3d247992a11a01f[PLAYER_FORM_MAX] = {
         0x2D, // PLAYER_FORM_FIERCE_DEITY
         0x4B, // PLAYER_FORM_GORON
         0x37, // PLAYER_FORM_ZORA
         0x23, // PLAYER_FORM_DEKU
         0x28, // PLAYER_FORM_HUMAN
     };
-static struct_8085D80C mmvr_local_06a7303df3292347[] = {
+static struct_8085D80C mmvr_local_1350ce0e75073979[] = {
         { ACTOR_EN_FISH, FISH_PARAMS(ENFISH_0) },                   // PLAYER_BOTTLE_FISH
         { ACTOR_OBJ_AQUA, AQUA_PARAMS(AQUA_TYPE_COLD) },            // PLAYER_BOTTLE_SPRING_WATER
         { ACTOR_OBJ_AQUA, AQUA_PARAMS(AQUA_TYPE_HOT) },             // PLAYER_BOTTLE_HOT_SPRING_WATER
@@ -19259,7 +19283,7 @@ static struct_8085D80C mmvr_local_06a7303df3292347[] = {
         { ACTOR_EN_MUSHI2, ENMUSHI2_PARAMS(ENMUSHI2_0) },                                // PLAYER_BOTTLE_HYLIAN_LOACH
         { ACTOR_EN_MUSHI2, ENMUSHI2_PARAMS(ENMUSHI2_0) },                                // PLAYER_BOTTLE_BUG
     };
-static AnimSfxEntry mmvr_local_28cd51ef0207c0b2[] = {
+static AnimSfxEntry mmvr_local_f1ae8d08d3ccac75[] = {
         ANIMSFX(ANIMSFX_TYPE_VOICE, 38, NA_SE_VO_LI_AUTO_JUMP, CONTINUE),
         ANIMSFX(ANIMSFX_TYPE_GENERAL, 40, NA_SE_EV_BOTTLE_CAP_OPEN, STOP),
     };
@@ -19277,8 +19301,8 @@ void Player_Action_70(Player* this, PlayState* play) {
     f32 temp_fv1;
     struct_8085D80C* sp4C;
 
-    mmvr_local_6eba36a8e008b322.z = mmvr_local_c4d91ca004d42efa[this->transformation];
-    if (Player_PosVsWallLineTest(play, this, &mmvr_local_6eba36a8e008b322, &sp6C, &sp68, &sp5C)) {
+    mmvr_local_b48b36724c5bd611.z = mmvr_local_b3d247992a11a01f[this->transformation];
+    if (Player_PosVsWallLineTest(play, this, &mmvr_local_b48b36724c5bd611, &sp6C, &sp68, &sp5C)) {
         temp_fv1 = this->actor.world.pos.x - sp5C.x;
         temp_fa0 = this->actor.world.pos.z - sp5C.z;
         temp_fv0 = sqrtf(SQ(temp_fv1) + SQ(temp_fa0));
@@ -19302,7 +19326,7 @@ void Player_Action_70(Player* this, PlayState* play) {
                 func_80839E74(this, play);
             }
         } else if (PlayerAnimation_OnFrame(&this->skelAnime, 76.0f)) {
-            sp4C = &mmvr_local_06a7303df3292347[GET_BOTTLE_FROM_IA(this->itemAction) - 1];
+            sp4C = &mmvr_local_1350ce0e75073979[GET_BOTTLE_FROM_IA(this->itemAction) - 1];
 
             Vec3f releasePoint={
                 (Math_SinS(this->actor.shape.rot.y)*5.0f)+this->leftHandWorld.pos.x,
@@ -19316,7 +19340,7 @@ void Player_Action_70(Player* this, PlayState* play) {
                         this->actor.shape.rot.y, 0, sp4C->params);
             Player_UpdateBottleHeld(play, this, ITEM_BOTTLE, PLAYER_IA_BOTTLE_EMPTY);
         } else {
-            Player_PlayAnimSfx(this, mmvr_local_28cd51ef0207c0b2);
+            Player_PlayAnimSfx(this, mmvr_local_f1ae8d08d3ccac75);
         }
     }
 }
@@ -20290,10 +20314,10 @@ void func_80856074(PlayState* play, Player* this) {
     }
 }
 
-static Vec3f mmvr_local_bfe491caa52b4d81 = { 0.0f, 0.5f, 0.0f };
-static Vec3f mmvr_local_e72f7e41c7853517 = { 0.0f, 0.5f, 0.0f };
-static Color_RGBA8 mmvr_local_d0baa36e0187eb84 = { 255, 255, 55, 255 };
-static Color_RGBA8 mmvr_local_afb07bdbabce814d = { 100, 50, 0, 0 };
+static Vec3f mmvr_local_5a996fd800ab5c56 = { 0.0f, 0.5f, 0.0f };
+static Vec3f mmvr_local_3059bc844b96fea0 = { 0.0f, 0.5f, 0.0f };
+static Color_RGBA8 mmvr_local_ec06437e3b47242f = { 255, 255, 55, 255 };
+static Color_RGBA8 mmvr_local_870ab09a143d7075 = { 100, 50, 0, 0 };
 void func_80856110(PlayState* play, Player* this, f32 arg2, f32 arg3, f32 arg4, s16 scale, s16 scaleStep, s16 life) {
     /* persistent local storage is declared above */        // velocity
     /* persistent local storage is declared above */        // accel
@@ -20305,10 +20329,10 @@ void func_80856110(PlayState* play, Player* this, f32 arg2, f32 arg3, f32 arg4, 
     pos.y = this->actor.world.pos.y + arg2;
     pos.z = this->actor.world.pos.z;
 
-    mmvr_local_bfe491caa52b4d81.y = arg3;
-    mmvr_local_e72f7e41c7853517.y = arg4;
+    mmvr_local_5a996fd800ab5c56.y = arg3;
+    mmvr_local_3059bc844b96fea0.y = arg4;
 
-    func_800B0EB0(play, &pos, &mmvr_local_bfe491caa52b4d81, &mmvr_local_e72f7e41c7853517, &mmvr_local_d0baa36e0187eb84, &mmvr_local_afb07bdbabce814d, scale, scaleStep, life);
+    func_800B0EB0(play, &pos, &mmvr_local_5a996fd800ab5c56, &mmvr_local_3059bc844b96fea0, &mmvr_local_ec06437e3b47242f, &mmvr_local_870ab09a143d7075, scale, scaleStep, life);
 }
 
 // Deku Flower related
@@ -20434,8 +20458,8 @@ void Player_Action_93(Player* this, PlayState* play) {
     }
 }
 
-static Vec3f mmvr_local_9ca162d456aecf5e = { 0.0f, 0.3f, 0.0f };
-static Vec3f mmvr_local_6f5baf3d8f965b1e = { 0.0f, -0.025f, 0.0f };
+static Vec3f mmvr_local_18d2c05bb42dd8f8 = { 0.0f, 0.3f, 0.0f };
+static Vec3f mmvr_local_5e86134a82481884 = { 0.0f, -0.025f, 0.0f };
 void func_808566C0(PlayState* play, Player* this, PlayerBodyPart bodyPartIndex, f32 arg3, f32 arg4, f32 arg5,
                    s32 life) {
     Color_RGBA8 primColor = { 255, 200, 200, 0 };
@@ -20453,8 +20477,8 @@ void func_808566C0(PlayState* play, Player* this, PlayerBodyPart bodyPartIndex, 
         sp34 = 1.0f;
     }
 
-    mmvr_local_9ca162d456aecf5e.x = (Rand_ZeroFloat(arg4) + arg3) * sp34;
-    mmvr_local_6f5baf3d8f965b1e.x = arg5 * sp34;
+    mmvr_local_18d2c05bb42dd8f8.x = (Rand_ZeroFloat(arg4) + arg3) * sp34;
+    mmvr_local_5e86134a82481884.x = arg5 * sp34;
     if (Rand_ZeroOne() < 0.5f) {
         sp34 = -1.0f;
     } else {
@@ -20462,8 +20486,8 @@ void func_808566C0(PlayState* play, Player* this, PlayerBodyPart bodyPartIndex, 
     }
 
     temp_v0 = &this->bodyPartsPos[bodyPartIndex];
-    mmvr_local_9ca162d456aecf5e.z = (Rand_ZeroFloat(arg4) + arg3) * sp34;
-    mmvr_local_6f5baf3d8f965b1e.z = arg5 * sp34;
+    mmvr_local_18d2c05bb42dd8f8.z = (Rand_ZeroFloat(arg4) + arg3) * sp34;
+    mmvr_local_5e86134a82481884.z = arg5 * sp34;
     pos.x = temp_v0->x;
     pos.y = Rand_ZeroFloat(15.0f) + temp_v0->y;
     pos.z = temp_v0->z;
@@ -20473,7 +20497,7 @@ void func_808566C0(PlayState* play, Player* this, PlayerBodyPart bodyPartIndex, 
         scale = -150;
     }
 
-    EffectSsKirakira_SpawnDispersed(play, &pos, &mmvr_local_9ca162d456aecf5e, &mmvr_local_6f5baf3d8f965b1e, &primColor, &envColor, scale, life);
+    EffectSsKirakira_SpawnDispersed(play, &pos, &mmvr_local_18d2c05bb42dd8f8, &mmvr_local_5e86134a82481884, &primColor, &envColor, scale, life);
 }
 
 void func_8085687C(Player* this) {
@@ -20854,8 +20878,8 @@ void func_80857AEC(PlayState* play, Player* this) {
 }
 
 // Goron rolling related
-static Vec3f mmvr_local_d867cdf5b0fa9711 = { -30.0f, 60.0f, 0.0f };
-static Vec3f mmvr_local_480766433ebb9757 = { 30.0f, 60.0f, 0.0f };
+static Vec3f mmvr_local_e674770d04a0f6fc = { -30.0f, 60.0f, 0.0f };
+static Vec3f mmvr_local_c3e8abc87cdd3f01 = { 30.0f, 60.0f, 0.0f };
 void Player_Action_96(Player* this, PlayState* play) {
     if (Player_TryActionHandlerList(play, this, sActionHandlerList12, false)) {
         return;
@@ -21071,9 +21095,9 @@ void Player_Action_96(Player* this, PlayState* play) {
                     sp7C = (s32)(BINANG_SUB(yawTarget, this->yaw) * -0.5f);
                     this->unk_B0C += (f32)(SQ(sp7C)) * 8e-9f;
                     Math_ScaledStepToS(&this->yaw, yawTarget, spC8);
-                    sp6C = func_80835D2C(play, this, &mmvr_local_d867cdf5b0fa9711, &sp70);
+                    sp6C = func_80835D2C(play, this, &mmvr_local_e674770d04a0f6fc, &sp70);
 
-                    var_fa1 = func_80835D2C(play, this, &mmvr_local_480766433ebb9757, &sp70) - sp6C;
+                    var_fa1 = func_80835D2C(play, this, &mmvr_local_c3e8abc87cdd3f01, &sp70) - sp6C;
                     if (fabsf(var_fa1) > 100.0f) {
                         var_fa1 = 0.0f;
                     }

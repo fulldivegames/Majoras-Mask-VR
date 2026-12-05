@@ -42,7 +42,7 @@ bool MaskAllowed(PlayState* play) {
     return p && !p->actor.freezeTimer && !(p->stateFlags2 & PLAYER_STATE2_80) && !MMVR_ControlledKafei(p) && mmvr::InputFocused() && !mmvr::MenuPaused() && play->pauseCtx.state == PAUSE_STATE_OFF &&
            play->csCtx.state == CS_STATE_IDLE && play->msgCtx.msgMode == MSGMODE_NONE &&
            play->transitionTrigger == TRANS_TRIGGER_OFF && p->csAction == PLAYER_CSACTION_NONE &&
-           !p->actor.init && !MMVR_LocalTransformation(p) && !MMVR_ItemPresentationActive(p) && !mmvrgame::NativeViewfinderActive(play) &&
+           !p->actor.init && !MMVR_HookshotPullActive(p) && !MMVR_LocalTransformation(p) && !MMVR_ItemPresentationActive(p) && !mmvrgame::NativeViewfinderActive(play) &&
            gSaveContext.save.saveInfo.playerData.health > 0 && !p->heldActor &&
            !(p->stateFlags2 & PLAYER_STATE2_USING_OCARINA) && !mmvrgame::ClimbingContext(play);
 }

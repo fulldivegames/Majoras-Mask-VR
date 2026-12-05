@@ -4,6 +4,7 @@ extern "C" {
 #include "z64pictograph.h"
 void Player_Action_11(Player*, PlayState*);
 }
+#include "NativeHookshot.h"
 namespace mmvrgame {
 // Marching uses itemAction=OCARINA without the normal ocarina-input flag.
 // The native action owns this cosmetic; wearing the mask alone does not.

@@ -12,7 +12,7 @@ static void NativeDeityTest(PlayState* play,const Player& baseline,std::ostream&
   p->currentMask=PLAYER_MASK_NONE;p->actor.world.pos={0,2000,0};p->actor.shape.rot={};p->heldActor=p->actor.child=nullptr;p->heldItemAction=p->itemAction=PLAYER_IA_NONE;p->heldItemId=ITEM_NONE;p->csAction=PLAYER_CSACTION_NONE;
   p->actionFunc=Player_Action_Idle;p->stateFlags1=PLAYER_STATE1_Z_TARGETING;p->stateFlags2=0;p->stateFlags3=mode==4?0:PLAYER_STATE3_HOSTILE_LOCK_ON;p->getItemDrawIdPlusOne=0;*CONTROLLER1(&play->state)={};
   mmvr::GetSettings().Set(mmvr::Setting::FormFirstPerson,1);mmvr::GetSettings().Set(mmvr::Setting::PhysicalSword,1);mmvr::GetSettings().Set(mmvr::Setting::SwordLeftHanded,left);
-  mmvrgame::ClearTracking();mmvrgame::ClearItemSelection();BUTTON_ITEM_EQUIP(0,EQUIP_SLOT_B)=ITEM_SWORD_DEITY;MMVR_PlayerEquipSword(play,p,ITEM_SWORD_DEITY);
+  mmvrgame::ClearTracking();mmvrgame::ClearItemSelection();BUTTON_ITEM_EQUIP(0,EQUIP_SLOT_B)=ITEM_SWORD_DEITY;NativeEquipTestSword(play,p,ITEM_SWORD_DEITY);
   gSaveContext.save.saveInfo.playerData.isMagicAcquired=true;gSaveContext.save.saveInfo.playerData.magic=mode==2?0:12;gSaveContext.magicState=MAGIC_STATE_IDLE;
   CLEAR_WEEKEVENTREG(WEEKEVENTREG_DRANK_CHATEAU_ROMANI);
   mmvr::TrackingFrame f{};f.head.orientation.w=f.origin.orientation.w=1;f.epoch=71000+left*5+mode;int hand=1-left;
@@ -48,7 +48,7 @@ static void NativeDeityTriggerTest(PlayState* play,const Player& baseline,std::o
   p->currentMask=PLAYER_MASK_NONE;p->actor.world.pos={0,2000,0};p->actor.shape.rot={};p->heldActor=p->actor.child=nullptr;p->heldItemAction=p->itemAction=PLAYER_IA_NONE;p->heldItemId=ITEM_NONE;p->csAction=PLAYER_CSACTION_NONE;
   p->actionFunc=Player_Action_Idle;p->stateFlags1=p->stateFlags2=p->stateFlags3=0;p->getItemDrawIdPlusOne=0;p->focusActor=nullptr;*CONTROLLER1(&play->state)={};
   mmvr::GetSettings().Set(mmvr::Setting::FormFirstPerson,1);mmvr::GetSettings().Set(mmvr::Setting::PhysicalSword,1);mmvr::GetSettings().Set(mmvr::Setting::SwordLeftHanded,left);mmvr::GetSettings().Set(mmvr::Setting::DeityBeamInterval,.35f);
-  mmvrgame::ClearTracking();mmvrgame::ClearItemSelection();BUTTON_ITEM_EQUIP(0,EQUIP_SLOT_B)=ITEM_SWORD_DEITY;MMVR_PlayerEquipSword(play,p,ITEM_SWORD_DEITY);
+  mmvrgame::ClearTracking();mmvrgame::ClearItemSelection();BUTTON_ITEM_EQUIP(0,EQUIP_SLOT_B)=ITEM_SWORD_DEITY;NativeEquipTestSword(play,p,ITEM_SWORD_DEITY);
   gSaveContext.save.saveInfo.playerData.isMagicAcquired=true;gSaveContext.save.saveInfo.playerData.magic=mode==2?0:12;gSaveContext.magicState=MAGIC_STATE_IDLE;CLEAR_WEEKEVENTREG(WEEKEVENTREG_DRANK_CHATEAU_ROMANI);
   mmvr::TrackingFrame f{};f.head.orientation.w=f.origin.orientation.w=1;f.epoch=73000+left*17+mode;
   for(int h=0;h<2;++h){f.hands[h].orientation.w=f.aims[h].orientation.w=1;f.hands[h].position={h?.25f:-.25f,-.5f,-.2f};f.handValid[h]=f.handTracked[h]=f.aimValid[h]=true;}

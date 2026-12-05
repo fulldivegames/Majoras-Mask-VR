@@ -1,0 +1,18 @@
+cmake_minimum_required(VERSION 3.26)
+project(MMVRFrameStartup LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 17)
+if(NOT ANDROID OR NOT ANDROID_ABI STREQUAL "arm64-v8a")
+ message(FATAL_ERROR "Steam Frame startup requires Android ARM64")
+endif()
+get_filename_component(MMVR_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/../../.." ABSOLUTE)
+add_library(frame_sdl SHARED IMPORTED)
+set_target_properties(frame_sdl PROPERTIES IMPORTED_LOCATION "${MMVR_ROOT}/build/quest-package/jniLibs/arm64-v8a/libSDL2.so")
+add_library(frame_openxr SHARED IMPORTED)
+set_target_properties(frame_openxr PROPERTIES IMPORTED_LOCATION "${MMVR_ROOT}/build/quest-package/jniLibs/arm64-v8a/libopenxr_loader.so")
+add_library(mmvr_frame_setup SHARED frame_setup.cpp)
+target_compile_definitions(mmvr_frame_setup PRIVATE XR_USE_PLATFORM_ANDROID XR_USE_GRAPHICS_API_OPENGL_ES)
+target_include_directories(mmvr_frame_setup PRIVATE
+ "${MMVR_ROOT}/build/android-quest/_deps/sdl2-src/include"
+ "${MMVR_ROOT}/build/android-quest/_deps/openxr-src/include")
+target_compile_options(mmvr_frame_setup PRIVATE -O2 -Wall -Wextra -Werror -Wno-missing-field-initializers)
+target_link_libraries(mmvr_frame_setup PRIVATE frame_sdl frame_openxr EGL GLESv3 android log dl)

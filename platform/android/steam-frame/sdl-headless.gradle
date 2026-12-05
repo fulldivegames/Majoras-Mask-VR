@@ -1,0 +1,50 @@
+// Keep Quest's upstream SDL Java sources byte-identical. Frame builds use a
+// generated copy with optional Android clipboard/display services guarded.
+def sdlJava = rootProject.file('../../build/android-quest/_deps/sdl2-src/android-project/app/src/main/java')
+def frameSdlJava = layout.buildDirectory.dir('generated/frame-sdl-java')
+def prepareFrameSdl = tasks.register('prepareFrameSdlJava') {
+    inputs.files(fileTree(sdlJava) { include '**/*.java' })
+    inputs.file(rootProject.file('steam-frame/sdl-headless.gradle'))
+    outputs.dir(frameSdlJava)
+    doLast {
+        def replacements = [
+            'SDLActivity.java': [
+                'Display display = activity.getWindowManager().getDefaultDisplay();':
+                    'Display display = activity.getWindowManager() == null ? null : activity.getWindowManager().getDefaultDisplay();\n        if (display == null) return result;',
+                'Display display = ((WindowManager) getSystemService(Context.WINDOW_SERVICE)).getDefaultDisplay();':
+                    'WindowManager manager = (WindowManager) getSystemService(Context.WINDOW_SERVICE);\n                    Display display = manager == null ? null : manager.getDefaultDisplay();\n                    if (display == null) return result;',
+                'activity.getWindowManager().getDefaultDisplay().getMetrics(metrics);':
+                    'if (activity.getWindowManager() == null || activity.getWindowManager().getDefaultDisplay() == null) return 0.0;\n        activity.getWindowManager().getDefaultDisplay().getMetrics(metrics);',
+                'if (uiModeManager.getCurrentModeType() == Configuration.UI_MODE_TYPE_TELEVISION) {':
+                    'if (uiModeManager != null && uiModeManager.getCurrentModeType() == Configuration.UI_MODE_TYPE_TELEVISION) {',
+                'mClipMgr.addPrimaryClipChangedListener(this);':
+                    'if (mClipMgr != null) mClipMgr.addPrimaryClipChangedListener(this);',
+                'return mClipMgr.hasPrimaryClip();':
+                    'return mClipMgr != null && mClipMgr.hasPrimaryClip();',
+                'ClipData clip = mClipMgr.getPrimaryClip();':
+                    'ClipData clip = mClipMgr == null ? null : mClipMgr.getPrimaryClip();',
+                'mClipMgr.removePrimaryClipChangedListener(this);':
+                    'if (mClipMgr != null) mClipMgr.removePrimaryClipChangedListener(this);',
+                'mClipMgr.setPrimaryClip(clip);':
+                    'if (mClipMgr != null) mClipMgr.setPrimaryClip(clip);'
+            ],
+            'SDLSurface.java': [
+                'mDisplay = ((WindowManager)context.getSystemService(Context.WINDOW_SERVICE)).getDefaultDisplay();':
+                    'WindowManager manager = (WindowManager)context.getSystemService(Context.WINDOW_SERVICE);\n        mDisplay = manager == null ? null : manager.getDefaultDisplay();'
+            ]
+        ]
+        fileTree(sdlJava).matching { include '**/*.java' }.each { source ->
+            def text = source.getText('UTF-8')
+            (replacements[source.name] ?: [:]).each { before, after ->
+                if (!text.contains(before)) throw new GradleException("SDL Frame adapter no longer matches ${source.name}: ${before}")
+                text = text.replace(before, after)
+            }
+            def relative = sdlJava.toPath().relativize(source.toPath()).toString()
+            def target = new File(frameSdlJava.get().asFile, relative)
+            target.parentFile.mkdirs()
+            target.setText(text, 'UTF-8')
+        }
+    }
+}
+android.sourceSets.main.java.srcDir(frameSdlJava)
+tasks.named('preBuild').configure { dependsOn(prepareFrameSdl) }

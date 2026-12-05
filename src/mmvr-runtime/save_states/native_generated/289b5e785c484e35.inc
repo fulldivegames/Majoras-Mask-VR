@@ -493,225 +493,225 @@ void MMVR_StateVisit_289b5e785c484e35(MMVR_StateSink* sink) {
     sink->pointer(sink->context, (const void*)&(sStoryTLUTs[mmvr_i0]), 0, "sStoryTLUTs[]");
     }
     if(sink->layout) {
-    sink->layout(sink->context, "code/z_parameter.c::Interface_LoadAButtonDoActionLabel::sDoActionTextures::local0", "array:2:pointer:scalar:void", 0, sizeof(mmvr_local_352a1e056bc7ec1a), MMVR_STATE_ALIGN_TYPE(void*), 2);
-    sink->layout(sink->context, "code/z_parameter.c::Interface_LoadAButtonDoActionLabel::sDoActionTextures::local0[]", "pointer:scalar:void", (size_t)((const unsigned char*)&(mmvr_local_352a1e056bc7ec1a[0])-(const unsigned char*)&(mmvr_local_352a1e056bc7ec1a)), sizeof(mmvr_local_352a1e056bc7ec1a[0]), MMVR_STATE_ALIGN_TYPE(void*), 1);
+    sink->layout(sink->context, "code/z_parameter.c::Interface_LoadAButtonDoActionLabel::sDoActionTextures::local0", "array:2:pointer:scalar:void", 0, sizeof(mmvr_local_60207653946aeaf6), MMVR_STATE_ALIGN_TYPE(void*), 2);
+    sink->layout(sink->context, "code/z_parameter.c::Interface_LoadAButtonDoActionLabel::sDoActionTextures::local0[]", "pointer:scalar:void", (size_t)((const unsigned char*)&(mmvr_local_60207653946aeaf6[0])-(const unsigned char*)&(mmvr_local_60207653946aeaf6)), sizeof(mmvr_local_60207653946aeaf6[0]), MMVR_STATE_ALIGN_TYPE(void*), 1);
     }
-    sink->block(sink->context, "code/z_parameter.c::Interface_LoadAButtonDoActionLabel::sDoActionTextures::local0", &mmvr_local_352a1e056bc7ec1a, sizeof(mmvr_local_352a1e056bc7ec1a));
+    sink->block(sink->context, "code/z_parameter.c::Interface_LoadAButtonDoActionLabel::sDoActionTextures::local0", &mmvr_local_60207653946aeaf6, sizeof(mmvr_local_60207653946aeaf6));
     for (size_t mmvr_i0=0; mmvr_i0<2; ++mmvr_i0) {
-    sink->pointer(sink->context, (const void*)&(mmvr_local_352a1e056bc7ec1a[mmvr_i0]), 0, "code/z_parameter.c::Interface_LoadAButtonDoActionLabel::sDoActionTextures::local0[]");
+    sink->pointer(sink->context, (const void*)&(mmvr_local_60207653946aeaf6[mmvr_i0]), 0, "code/z_parameter.c::Interface_LoadAButtonDoActionLabel::sDoActionTextures::local0[]");
     }
     if(sink->layout) {
-    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawItemButtons::sCUpLabelTextures::local0", "array:5:pointer:scalar:void", 0, sizeof(mmvr_local_f42236a788148356), MMVR_STATE_ALIGN_TYPE(void*), 5);
-    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawItemButtons::sCUpLabelTextures::local0[]", "pointer:scalar:void", (size_t)((const unsigned char*)&(mmvr_local_f42236a788148356[0])-(const unsigned char*)&(mmvr_local_f42236a788148356)), sizeof(mmvr_local_f42236a788148356[0]), MMVR_STATE_ALIGN_TYPE(void*), 1);
+    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawItemButtons::sCUpLabelTextures::local0", "array:5:pointer:scalar:void", 0, sizeof(mmvr_local_98768062d231a24a), MMVR_STATE_ALIGN_TYPE(void*), 5);
+    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawItemButtons::sCUpLabelTextures::local0[]", "pointer:scalar:void", (size_t)((const unsigned char*)&(mmvr_local_98768062d231a24a[0])-(const unsigned char*)&(mmvr_local_98768062d231a24a)), sizeof(mmvr_local_98768062d231a24a[0]), MMVR_STATE_ALIGN_TYPE(void*), 1);
     }
-    sink->block(sink->context, "code/z_parameter.c::Interface_DrawItemButtons::sCUpLabelTextures::local0", &mmvr_local_f42236a788148356, sizeof(mmvr_local_f42236a788148356));
+    sink->block(sink->context, "code/z_parameter.c::Interface_DrawItemButtons::sCUpLabelTextures::local0", &mmvr_local_98768062d231a24a, sizeof(mmvr_local_98768062d231a24a));
     for (size_t mmvr_i0=0; mmvr_i0<5; ++mmvr_i0) {
-    sink->pointer(sink->context, (const void*)&(mmvr_local_f42236a788148356[mmvr_i0]), 0, "code/z_parameter.c::Interface_DrawItemButtons::sCUpLabelTextures::local0[]");
+    sink->pointer(sink->context, (const void*)&(mmvr_local_98768062d231a24a[mmvr_i0]), 0, "code/z_parameter.c::Interface_DrawItemButtons::sCUpLabelTextures::local0[]");
     }
     if(sink->layout) {
-    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawItemButtons::sStartButtonLeftPos::local0", "array:5:scalar:short", 0, sizeof(mmvr_local_02ee103d2cceee35), MMVR_STATE_SCALAR_ALIGN(mmvr_local_02ee103d2cceee35[0]), 5);
-    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawItemButtons::sStartButtonLeftPos::local0[]", "scalar:short", (size_t)((const unsigned char*)&(mmvr_local_02ee103d2cceee35[0])-(const unsigned char*)&(mmvr_local_02ee103d2cceee35)), sizeof(mmvr_local_02ee103d2cceee35[0]), MMVR_STATE_SCALAR_ALIGN(mmvr_local_02ee103d2cceee35[0]), 1);
+    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawItemButtons::sStartButtonLeftPos::local0", "array:5:scalar:short", 0, sizeof(mmvr_local_304ad3359dcf5b84), MMVR_STATE_SCALAR_ALIGN(mmvr_local_304ad3359dcf5b84[0]), 5);
+    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawItemButtons::sStartButtonLeftPos::local0[]", "scalar:short", (size_t)((const unsigned char*)&(mmvr_local_304ad3359dcf5b84[0])-(const unsigned char*)&(mmvr_local_304ad3359dcf5b84)), sizeof(mmvr_local_304ad3359dcf5b84[0]), MMVR_STATE_SCALAR_ALIGN(mmvr_local_304ad3359dcf5b84[0]), 1);
     }
-    sink->block(sink->context, "code/z_parameter.c::Interface_DrawItemButtons::sStartButtonLeftPos::local0", &mmvr_local_02ee103d2cceee35, sizeof(mmvr_local_02ee103d2cceee35));
+    sink->block(sink->context, "code/z_parameter.c::Interface_DrawItemButtons::sStartButtonLeftPos::local0", &mmvr_local_304ad3359dcf5b84, sizeof(mmvr_local_304ad3359dcf5b84));
     if(sink->layout) {
-    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawItemButtons::sBCButtonSizes::local0", "array:4:scalar:short", 0, sizeof(mmvr_local_ea03cc895564ce1a), MMVR_STATE_SCALAR_ALIGN(mmvr_local_ea03cc895564ce1a[0]), 4);
-    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawItemButtons::sBCButtonSizes::local0[]", "scalar:short", (size_t)((const unsigned char*)&(mmvr_local_ea03cc895564ce1a[0])-(const unsigned char*)&(mmvr_local_ea03cc895564ce1a)), sizeof(mmvr_local_ea03cc895564ce1a[0]), MMVR_STATE_SCALAR_ALIGN(mmvr_local_ea03cc895564ce1a[0]), 1);
+    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawItemButtons::sBCButtonSizes::local0", "array:4:scalar:short", 0, sizeof(mmvr_local_4b13439a858e3cef), MMVR_STATE_SCALAR_ALIGN(mmvr_local_4b13439a858e3cef[0]), 4);
+    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawItemButtons::sBCButtonSizes::local0[]", "scalar:short", (size_t)((const unsigned char*)&(mmvr_local_4b13439a858e3cef[0])-(const unsigned char*)&(mmvr_local_4b13439a858e3cef)), sizeof(mmvr_local_4b13439a858e3cef[0]), MMVR_STATE_SCALAR_ALIGN(mmvr_local_4b13439a858e3cef[0]), 1);
     }
-    sink->block(sink->context, "code/z_parameter.c::Interface_DrawItemButtons::sBCButtonSizes::local0", &mmvr_local_ea03cc895564ce1a, sizeof(mmvr_local_ea03cc895564ce1a));
+    sink->block(sink->context, "code/z_parameter.c::Interface_DrawItemButtons::sBCButtonSizes::local0", &mmvr_local_4b13439a858e3cef, sizeof(mmvr_local_4b13439a858e3cef));
     if(sink->layout) {
-    sink->layout(sink->context, "code/z_parameter.c::Interface_Dpad_DrawItemIconTexture::sDpadItemIconWidth::local0", "array:4:scalar:short", 0, sizeof(mmvr_local_05c48629b59b8895), MMVR_STATE_SCALAR_ALIGN(mmvr_local_05c48629b59b8895[0]), 4);
-    sink->layout(sink->context, "code/z_parameter.c::Interface_Dpad_DrawItemIconTexture::sDpadItemIconWidth::local0[]", "scalar:short", (size_t)((const unsigned char*)&(mmvr_local_05c48629b59b8895[0])-(const unsigned char*)&(mmvr_local_05c48629b59b8895)), sizeof(mmvr_local_05c48629b59b8895[0]), MMVR_STATE_SCALAR_ALIGN(mmvr_local_05c48629b59b8895[0]), 1);
+    sink->layout(sink->context, "code/z_parameter.c::Interface_Dpad_DrawItemIconTexture::sDpadItemIconWidth::local0", "array:4:scalar:short", 0, sizeof(mmvr_local_f8fad89a7e2e86e5), MMVR_STATE_SCALAR_ALIGN(mmvr_local_f8fad89a7e2e86e5[0]), 4);
+    sink->layout(sink->context, "code/z_parameter.c::Interface_Dpad_DrawItemIconTexture::sDpadItemIconWidth::local0[]", "scalar:short", (size_t)((const unsigned char*)&(mmvr_local_f8fad89a7e2e86e5[0])-(const unsigned char*)&(mmvr_local_f8fad89a7e2e86e5)), sizeof(mmvr_local_f8fad89a7e2e86e5[0]), MMVR_STATE_SCALAR_ALIGN(mmvr_local_f8fad89a7e2e86e5[0]), 1);
     }
-    sink->block(sink->context, "code/z_parameter.c::Interface_Dpad_DrawItemIconTexture::sDpadItemIconWidth::local0", &mmvr_local_05c48629b59b8895, sizeof(mmvr_local_05c48629b59b8895));
+    sink->block(sink->context, "code/z_parameter.c::Interface_Dpad_DrawItemIconTexture::sDpadItemIconWidth::local0", &mmvr_local_f8fad89a7e2e86e5, sizeof(mmvr_local_f8fad89a7e2e86e5));
     if(sink->layout) {
-    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawItemIconTexture::sItemIconTextureDimensions::local0", "array:4:scalar:short", 0, sizeof(mmvr_local_e274cab3e6471835), MMVR_STATE_SCALAR_ALIGN(mmvr_local_e274cab3e6471835[0]), 4);
-    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawItemIconTexture::sItemIconTextureDimensions::local0[]", "scalar:short", (size_t)((const unsigned char*)&(mmvr_local_e274cab3e6471835[0])-(const unsigned char*)&(mmvr_local_e274cab3e6471835)), sizeof(mmvr_local_e274cab3e6471835[0]), MMVR_STATE_SCALAR_ALIGN(mmvr_local_e274cab3e6471835[0]), 1);
+    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawItemIconTexture::sItemIconTextureDimensions::local0", "array:4:scalar:short", 0, sizeof(mmvr_local_e61bf3fd03f907ce), MMVR_STATE_SCALAR_ALIGN(mmvr_local_e61bf3fd03f907ce[0]), 4);
+    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawItemIconTexture::sItemIconTextureDimensions::local0[]", "scalar:short", (size_t)((const unsigned char*)&(mmvr_local_e61bf3fd03f907ce[0])-(const unsigned char*)&(mmvr_local_e61bf3fd03f907ce)), sizeof(mmvr_local_e61bf3fd03f907ce[0]), MMVR_STATE_SCALAR_ALIGN(mmvr_local_e61bf3fd03f907ce[0]), 1);
     }
-    sink->block(sink->context, "code/z_parameter.c::Interface_DrawItemIconTexture::sItemIconTextureDimensions::local0", &mmvr_local_e274cab3e6471835, sizeof(mmvr_local_e274cab3e6471835));
+    sink->block(sink->context, "code/z_parameter.c::Interface_DrawItemIconTexture::sItemIconTextureDimensions::local0", &mmvr_local_e61bf3fd03f907ce, sizeof(mmvr_local_e61bf3fd03f907ce));
     if(sink->layout) {
-    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawAmmoCount::sAmmoDigitsXPositions::local0", "array:4:scalar:short", 0, sizeof(mmvr_local_8d01dcf83e92e89d), MMVR_STATE_SCALAR_ALIGN(mmvr_local_8d01dcf83e92e89d[0]), 4);
-    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawAmmoCount::sAmmoDigitsXPositions::local0[]", "scalar:short", (size_t)((const unsigned char*)&(mmvr_local_8d01dcf83e92e89d[0])-(const unsigned char*)&(mmvr_local_8d01dcf83e92e89d)), sizeof(mmvr_local_8d01dcf83e92e89d[0]), MMVR_STATE_SCALAR_ALIGN(mmvr_local_8d01dcf83e92e89d[0]), 1);
+    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawAmmoCount::sAmmoDigitsXPositions::local0", "array:4:scalar:short", 0, sizeof(mmvr_local_121769673c0c333a), MMVR_STATE_SCALAR_ALIGN(mmvr_local_121769673c0c333a[0]), 4);
+    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawAmmoCount::sAmmoDigitsXPositions::local0[]", "scalar:short", (size_t)((const unsigned char*)&(mmvr_local_121769673c0c333a[0])-(const unsigned char*)&(mmvr_local_121769673c0c333a)), sizeof(mmvr_local_121769673c0c333a[0]), MMVR_STATE_SCALAR_ALIGN(mmvr_local_121769673c0c333a[0]), 1);
     }
-    sink->block(sink->context, "code/z_parameter.c::Interface_DrawAmmoCount::sAmmoDigitsXPositions::local0", &mmvr_local_8d01dcf83e92e89d, sizeof(mmvr_local_8d01dcf83e92e89d));
+    sink->block(sink->context, "code/z_parameter.c::Interface_DrawAmmoCount::sAmmoDigitsXPositions::local0", &mmvr_local_121769673c0c333a, sizeof(mmvr_local_121769673c0c333a));
     if(sink->layout) {
-    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawAmmoCount::sAmmoDigitsYPositions::local0", "array:4:scalar:short", 0, sizeof(mmvr_local_43ce236c1f198e18), MMVR_STATE_SCALAR_ALIGN(mmvr_local_43ce236c1f198e18[0]), 4);
-    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawAmmoCount::sAmmoDigitsYPositions::local0[]", "scalar:short", (size_t)((const unsigned char*)&(mmvr_local_43ce236c1f198e18[0])-(const unsigned char*)&(mmvr_local_43ce236c1f198e18)), sizeof(mmvr_local_43ce236c1f198e18[0]), MMVR_STATE_SCALAR_ALIGN(mmvr_local_43ce236c1f198e18[0]), 1);
+    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawAmmoCount::sAmmoDigitsYPositions::local0", "array:4:scalar:short", 0, sizeof(mmvr_local_90352f4a94e81e8f), MMVR_STATE_SCALAR_ALIGN(mmvr_local_90352f4a94e81e8f[0]), 4);
+    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawAmmoCount::sAmmoDigitsYPositions::local0[]", "scalar:short", (size_t)((const unsigned char*)&(mmvr_local_90352f4a94e81e8f[0])-(const unsigned char*)&(mmvr_local_90352f4a94e81e8f)), sizeof(mmvr_local_90352f4a94e81e8f[0]), MMVR_STATE_SCALAR_ALIGN(mmvr_local_90352f4a94e81e8f[0]), 1);
     }
-    sink->block(sink->context, "code/z_parameter.c::Interface_DrawAmmoCount::sAmmoDigitsYPositions::local0", &mmvr_local_43ce236c1f198e18, sizeof(mmvr_local_43ce236c1f198e18));
+    sink->block(sink->context, "code/z_parameter.c::Interface_DrawAmmoCount::sAmmoDigitsYPositions::local0", &mmvr_local_90352f4a94e81e8f, sizeof(mmvr_local_90352f4a94e81e8f));
     if(sink->layout) {
-    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawPauseMenuEquippingIcons::sMagicArrowEffectsR::local0", "array:3:scalar:short", 0, sizeof(mmvr_local_be6daa49bfce7937), MMVR_STATE_SCALAR_ALIGN(mmvr_local_be6daa49bfce7937[0]), 3);
-    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawPauseMenuEquippingIcons::sMagicArrowEffectsR::local0[]", "scalar:short", (size_t)((const unsigned char*)&(mmvr_local_be6daa49bfce7937[0])-(const unsigned char*)&(mmvr_local_be6daa49bfce7937)), sizeof(mmvr_local_be6daa49bfce7937[0]), MMVR_STATE_SCALAR_ALIGN(mmvr_local_be6daa49bfce7937[0]), 1);
+    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawPauseMenuEquippingIcons::sMagicArrowEffectsR::local0", "array:3:scalar:short", 0, sizeof(mmvr_local_2bcf7f8f94fc49a2), MMVR_STATE_SCALAR_ALIGN(mmvr_local_2bcf7f8f94fc49a2[0]), 3);
+    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawPauseMenuEquippingIcons::sMagicArrowEffectsR::local0[]", "scalar:short", (size_t)((const unsigned char*)&(mmvr_local_2bcf7f8f94fc49a2[0])-(const unsigned char*)&(mmvr_local_2bcf7f8f94fc49a2)), sizeof(mmvr_local_2bcf7f8f94fc49a2[0]), MMVR_STATE_SCALAR_ALIGN(mmvr_local_2bcf7f8f94fc49a2[0]), 1);
     }
-    sink->block(sink->context, "code/z_parameter.c::Interface_DrawPauseMenuEquippingIcons::sMagicArrowEffectsR::local0", &mmvr_local_be6daa49bfce7937, sizeof(mmvr_local_be6daa49bfce7937));
+    sink->block(sink->context, "code/z_parameter.c::Interface_DrawPauseMenuEquippingIcons::sMagicArrowEffectsR::local0", &mmvr_local_2bcf7f8f94fc49a2, sizeof(mmvr_local_2bcf7f8f94fc49a2));
     if(sink->layout) {
-    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawPauseMenuEquippingIcons::sMagicArrowEffectsG::local0", "array:3:scalar:short", 0, sizeof(mmvr_local_300ec7ab1de8c8dc), MMVR_STATE_SCALAR_ALIGN(mmvr_local_300ec7ab1de8c8dc[0]), 3);
-    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawPauseMenuEquippingIcons::sMagicArrowEffectsG::local0[]", "scalar:short", (size_t)((const unsigned char*)&(mmvr_local_300ec7ab1de8c8dc[0])-(const unsigned char*)&(mmvr_local_300ec7ab1de8c8dc)), sizeof(mmvr_local_300ec7ab1de8c8dc[0]), MMVR_STATE_SCALAR_ALIGN(mmvr_local_300ec7ab1de8c8dc[0]), 1);
+    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawPauseMenuEquippingIcons::sMagicArrowEffectsG::local0", "array:3:scalar:short", 0, sizeof(mmvr_local_3dc52ac043b2980c), MMVR_STATE_SCALAR_ALIGN(mmvr_local_3dc52ac043b2980c[0]), 3);
+    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawPauseMenuEquippingIcons::sMagicArrowEffectsG::local0[]", "scalar:short", (size_t)((const unsigned char*)&(mmvr_local_3dc52ac043b2980c[0])-(const unsigned char*)&(mmvr_local_3dc52ac043b2980c)), sizeof(mmvr_local_3dc52ac043b2980c[0]), MMVR_STATE_SCALAR_ALIGN(mmvr_local_3dc52ac043b2980c[0]), 1);
     }
-    sink->block(sink->context, "code/z_parameter.c::Interface_DrawPauseMenuEquippingIcons::sMagicArrowEffectsG::local0", &mmvr_local_300ec7ab1de8c8dc, sizeof(mmvr_local_300ec7ab1de8c8dc));
+    sink->block(sink->context, "code/z_parameter.c::Interface_DrawPauseMenuEquippingIcons::sMagicArrowEffectsG::local0", &mmvr_local_3dc52ac043b2980c, sizeof(mmvr_local_3dc52ac043b2980c));
     if(sink->layout) {
-    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawPauseMenuEquippingIcons::sMagicArrowEffectsB::local0", "array:3:scalar:short", 0, sizeof(mmvr_local_88ee512b055255d6), MMVR_STATE_SCALAR_ALIGN(mmvr_local_88ee512b055255d6[0]), 3);
-    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawPauseMenuEquippingIcons::sMagicArrowEffectsB::local0[]", "scalar:short", (size_t)((const unsigned char*)&(mmvr_local_88ee512b055255d6[0])-(const unsigned char*)&(mmvr_local_88ee512b055255d6)), sizeof(mmvr_local_88ee512b055255d6[0]), MMVR_STATE_SCALAR_ALIGN(mmvr_local_88ee512b055255d6[0]), 1);
+    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawPauseMenuEquippingIcons::sMagicArrowEffectsB::local0", "array:3:scalar:short", 0, sizeof(mmvr_local_3b4b329f1380f234), MMVR_STATE_SCALAR_ALIGN(mmvr_local_3b4b329f1380f234[0]), 3);
+    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawPauseMenuEquippingIcons::sMagicArrowEffectsB::local0[]", "scalar:short", (size_t)((const unsigned char*)&(mmvr_local_3b4b329f1380f234[0])-(const unsigned char*)&(mmvr_local_3b4b329f1380f234)), sizeof(mmvr_local_3b4b329f1380f234[0]), MMVR_STATE_SCALAR_ALIGN(mmvr_local_3b4b329f1380f234[0]), 1);
     }
-    sink->block(sink->context, "code/z_parameter.c::Interface_DrawPauseMenuEquippingIcons::sMagicArrowEffectsB::local0", &mmvr_local_88ee512b055255d6, sizeof(mmvr_local_88ee512b055255d6));
+    sink->block(sink->context, "code/z_parameter.c::Interface_DrawPauseMenuEquippingIcons::sMagicArrowEffectsB::local0", &mmvr_local_3b4b329f1380f234, sizeof(mmvr_local_3b4b329f1380f234));
     if(sink->layout) {
-    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sThreeDayClockAlpha::local0", "scalar:short", 0, sizeof(mmvr_local_e5550e62cd4e2536), MMVR_STATE_SCALAR_ALIGN(mmvr_local_e5550e62cd4e2536), 1);
+    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sThreeDayClockAlpha::local0", "scalar:short", 0, sizeof(mmvr_local_d61198bb336579c0), MMVR_STATE_SCALAR_ALIGN(mmvr_local_d61198bb336579c0), 1);
     }
-    sink->block(sink->context, "code/z_parameter.c::Interface_DrawClock::sThreeDayClockAlpha::local0", &mmvr_local_e5550e62cd4e2536, sizeof(mmvr_local_e5550e62cd4e2536));
+    sink->block(sink->context, "code/z_parameter.c::Interface_DrawClock::sThreeDayClockAlpha::local0", &mmvr_local_d61198bb336579c0, sizeof(mmvr_local_d61198bb336579c0));
     if(sink->layout) {
-    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockAlphaTimer1::local0", "scalar:short", 0, sizeof(mmvr_local_b65d73c969c0cbcd), MMVR_STATE_SCALAR_ALIGN(mmvr_local_b65d73c969c0cbcd), 1);
+    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockAlphaTimer1::local0", "scalar:short", 0, sizeof(mmvr_local_337187675e4daa9f), MMVR_STATE_SCALAR_ALIGN(mmvr_local_337187675e4daa9f), 1);
     }
-    sink->block(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockAlphaTimer1::local0", &mmvr_local_b65d73c969c0cbcd, sizeof(mmvr_local_b65d73c969c0cbcd));
+    sink->block(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockAlphaTimer1::local0", &mmvr_local_337187675e4daa9f, sizeof(mmvr_local_337187675e4daa9f));
     if(sink->layout) {
-    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockAlphaTimer2::local0", "scalar:short", 0, sizeof(mmvr_local_792b24c4779b081f), MMVR_STATE_SCALAR_ALIGN(mmvr_local_792b24c4779b081f), 1);
+    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockAlphaTimer2::local0", "scalar:short", 0, sizeof(mmvr_local_0080385231faf971), MMVR_STATE_SCALAR_ALIGN(mmvr_local_0080385231faf971), 1);
     }
-    sink->block(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockAlphaTimer2::local0", &mmvr_local_792b24c4779b081f, sizeof(mmvr_local_792b24c4779b081f));
+    sink->block(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockAlphaTimer2::local0", &mmvr_local_0080385231faf971, sizeof(mmvr_local_0080385231faf971));
     if(sink->layout) {
-    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sThreeDayClockHours::local0", "array:26:scalar:unsigned short", 0, sizeof(mmvr_local_28cbe229860af7ed), MMVR_STATE_SCALAR_ALIGN(mmvr_local_28cbe229860af7ed[0]), 26);
-    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sThreeDayClockHours::local0[]", "scalar:unsigned short", (size_t)((const unsigned char*)&(mmvr_local_28cbe229860af7ed[0])-(const unsigned char*)&(mmvr_local_28cbe229860af7ed)), sizeof(mmvr_local_28cbe229860af7ed[0]), MMVR_STATE_SCALAR_ALIGN(mmvr_local_28cbe229860af7ed[0]), 1);
+    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sThreeDayClockHours::local0", "array:26:scalar:unsigned short", 0, sizeof(mmvr_local_37c000fe48775c8d), MMVR_STATE_SCALAR_ALIGN(mmvr_local_37c000fe48775c8d[0]), 26);
+    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sThreeDayClockHours::local0[]", "scalar:unsigned short", (size_t)((const unsigned char*)&(mmvr_local_37c000fe48775c8d[0])-(const unsigned char*)&(mmvr_local_37c000fe48775c8d)), sizeof(mmvr_local_37c000fe48775c8d[0]), MMVR_STATE_SCALAR_ALIGN(mmvr_local_37c000fe48775c8d[0]), 1);
     }
-    sink->block(sink->context, "code/z_parameter.c::Interface_DrawClock::sThreeDayClockHours::local0", &mmvr_local_28cbe229860af7ed, sizeof(mmvr_local_28cbe229860af7ed));
+    sink->block(sink->context, "code/z_parameter.c::Interface_DrawClock::sThreeDayClockHours::local0", &mmvr_local_37c000fe48775c8d, sizeof(mmvr_local_37c000fe48775c8d));
     if(sink->layout) {
-    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sThreeDayClockHourTextures::local0", "array:26:pointer:scalar:void", 0, sizeof(mmvr_local_db6ea80496b2e6a8), MMVR_STATE_ALIGN_TYPE(void*), 26);
-    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sThreeDayClockHourTextures::local0[]", "pointer:scalar:void", (size_t)((const unsigned char*)&(mmvr_local_db6ea80496b2e6a8[0])-(const unsigned char*)&(mmvr_local_db6ea80496b2e6a8)), sizeof(mmvr_local_db6ea80496b2e6a8[0]), MMVR_STATE_ALIGN_TYPE(void*), 1);
+    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sThreeDayClockHourTextures::local0", "array:26:pointer:scalar:void", 0, sizeof(mmvr_local_6923c2839d2f63ae), MMVR_STATE_ALIGN_TYPE(void*), 26);
+    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sThreeDayClockHourTextures::local0[]", "pointer:scalar:void", (size_t)((const unsigned char*)&(mmvr_local_6923c2839d2f63ae[0])-(const unsigned char*)&(mmvr_local_6923c2839d2f63ae)), sizeof(mmvr_local_6923c2839d2f63ae[0]), MMVR_STATE_ALIGN_TYPE(void*), 1);
     }
-    sink->block(sink->context, "code/z_parameter.c::Interface_DrawClock::sThreeDayClockHourTextures::local0", &mmvr_local_db6ea80496b2e6a8, sizeof(mmvr_local_db6ea80496b2e6a8));
+    sink->block(sink->context, "code/z_parameter.c::Interface_DrawClock::sThreeDayClockHourTextures::local0", &mmvr_local_6923c2839d2f63ae, sizeof(mmvr_local_6923c2839d2f63ae));
     for (size_t mmvr_i0=0; mmvr_i0<26; ++mmvr_i0) {
-    sink->pointer(sink->context, (const void*)&(mmvr_local_db6ea80496b2e6a8[mmvr_i0]), 0, "code/z_parameter.c::Interface_DrawClock::sThreeDayClockHourTextures::local0[]");
+    sink->pointer(sink->context, (const void*)&(mmvr_local_6923c2839d2f63ae[mmvr_i0]), 0, "code/z_parameter.c::Interface_DrawClock::sThreeDayClockHourTextures::local0[]");
     }
     if(sink->layout) {
-    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sThreeDayClockHourTwentyFourHoursTextures::local0", "array:26:pointer:scalar:void", 0, sizeof(mmvr_local_19bf86f38ff8c366), MMVR_STATE_ALIGN_TYPE(void*), 26);
-    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sThreeDayClockHourTwentyFourHoursTextures::local0[]", "pointer:scalar:void", (size_t)((const unsigned char*)&(mmvr_local_19bf86f38ff8c366[0])-(const unsigned char*)&(mmvr_local_19bf86f38ff8c366)), sizeof(mmvr_local_19bf86f38ff8c366[0]), MMVR_STATE_ALIGN_TYPE(void*), 1);
+    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sThreeDayClockHourTwentyFourHoursTextures::local0", "array:26:pointer:scalar:void", 0, sizeof(mmvr_local_3ab04de96a8ef6e2), MMVR_STATE_ALIGN_TYPE(void*), 26);
+    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sThreeDayClockHourTwentyFourHoursTextures::local0[]", "pointer:scalar:void", (size_t)((const unsigned char*)&(mmvr_local_3ab04de96a8ef6e2[0])-(const unsigned char*)&(mmvr_local_3ab04de96a8ef6e2)), sizeof(mmvr_local_3ab04de96a8ef6e2[0]), MMVR_STATE_ALIGN_TYPE(void*), 1);
     }
-    sink->block(sink->context, "code/z_parameter.c::Interface_DrawClock::sThreeDayClockHourTwentyFourHoursTextures::local0", &mmvr_local_19bf86f38ff8c366, sizeof(mmvr_local_19bf86f38ff8c366));
+    sink->block(sink->context, "code/z_parameter.c::Interface_DrawClock::sThreeDayClockHourTwentyFourHoursTextures::local0", &mmvr_local_3ab04de96a8ef6e2, sizeof(mmvr_local_3ab04de96a8ef6e2));
     for (size_t mmvr_i0=0; mmvr_i0<26; ++mmvr_i0) {
-    sink->pointer(sink->context, (const void*)&(mmvr_local_19bf86f38ff8c366[mmvr_i0]), 0, "code/z_parameter.c::Interface_DrawClock::sThreeDayClockHourTwentyFourHoursTextures::local0[]");
+    sink->pointer(sink->context, (const void*)&(mmvr_local_3ab04de96a8ef6e2[mmvr_i0]), 0, "code/z_parameter.c::Interface_DrawClock::sThreeDayClockHourTwentyFourHoursTextures::local0[]");
     }
     if(sink->layout) {
-    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockInvDiamondPrimRed::local0", "scalar:short", 0, sizeof(mmvr_local_4fda3c23ad8ee841), MMVR_STATE_SCALAR_ALIGN(mmvr_local_4fda3c23ad8ee841), 1);
+    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockInvDiamondPrimRed::local0", "scalar:short", 0, sizeof(mmvr_local_e8b28776cacc7b36), MMVR_STATE_SCALAR_ALIGN(mmvr_local_e8b28776cacc7b36), 1);
     }
-    sink->block(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockInvDiamondPrimRed::local0", &mmvr_local_4fda3c23ad8ee841, sizeof(mmvr_local_4fda3c23ad8ee841));
+    sink->block(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockInvDiamondPrimRed::local0", &mmvr_local_e8b28776cacc7b36, sizeof(mmvr_local_e8b28776cacc7b36));
     if(sink->layout) {
-    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockInvDiamondPrimGreen::local0", "scalar:short", 0, sizeof(mmvr_local_b24c0c2e824e61d2), MMVR_STATE_SCALAR_ALIGN(mmvr_local_b24c0c2e824e61d2), 1);
+    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockInvDiamondPrimGreen::local0", "scalar:short", 0, sizeof(mmvr_local_3dc8bb3d0e899ac0), MMVR_STATE_SCALAR_ALIGN(mmvr_local_3dc8bb3d0e899ac0), 1);
     }
-    sink->block(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockInvDiamondPrimGreen::local0", &mmvr_local_b24c0c2e824e61d2, sizeof(mmvr_local_b24c0c2e824e61d2));
+    sink->block(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockInvDiamondPrimGreen::local0", &mmvr_local_3dc8bb3d0e899ac0, sizeof(mmvr_local_3dc8bb3d0e899ac0));
     if(sink->layout) {
-    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockInvDiamondPrimBlue::local0", "scalar:short", 0, sizeof(mmvr_local_c7c70aa8b4ec6d5e), MMVR_STATE_SCALAR_ALIGN(mmvr_local_c7c70aa8b4ec6d5e), 1);
+    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockInvDiamondPrimBlue::local0", "scalar:short", 0, sizeof(mmvr_local_96e0cae569758845), MMVR_STATE_SCALAR_ALIGN(mmvr_local_96e0cae569758845), 1);
     }
-    sink->block(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockInvDiamondPrimBlue::local0", &mmvr_local_c7c70aa8b4ec6d5e, sizeof(mmvr_local_c7c70aa8b4ec6d5e));
+    sink->block(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockInvDiamondPrimBlue::local0", &mmvr_local_96e0cae569758845, sizeof(mmvr_local_96e0cae569758845));
     if(sink->layout) {
-    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockInvDiamondEnvRed::local0", "scalar:short", 0, sizeof(mmvr_local_95ff211f501b00bb), MMVR_STATE_SCALAR_ALIGN(mmvr_local_95ff211f501b00bb), 1);
+    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockInvDiamondEnvRed::local0", "scalar:short", 0, sizeof(mmvr_local_9d2e05914eaba5c7), MMVR_STATE_SCALAR_ALIGN(mmvr_local_9d2e05914eaba5c7), 1);
     }
-    sink->block(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockInvDiamondEnvRed::local0", &mmvr_local_95ff211f501b00bb, sizeof(mmvr_local_95ff211f501b00bb));
+    sink->block(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockInvDiamondEnvRed::local0", &mmvr_local_9d2e05914eaba5c7, sizeof(mmvr_local_9d2e05914eaba5c7));
     if(sink->layout) {
-    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockInvDiamondEnvGreen::local0", "scalar:short", 0, sizeof(mmvr_local_dd06fba20ccef3f1), MMVR_STATE_SCALAR_ALIGN(mmvr_local_dd06fba20ccef3f1), 1);
+    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockInvDiamondEnvGreen::local0", "scalar:short", 0, sizeof(mmvr_local_5f756b48f55c052c), MMVR_STATE_SCALAR_ALIGN(mmvr_local_5f756b48f55c052c), 1);
     }
-    sink->block(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockInvDiamondEnvGreen::local0", &mmvr_local_dd06fba20ccef3f1, sizeof(mmvr_local_dd06fba20ccef3f1));
+    sink->block(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockInvDiamondEnvGreen::local0", &mmvr_local_5f756b48f55c052c, sizeof(mmvr_local_5f756b48f55c052c));
     if(sink->layout) {
-    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockInvDiamondEnvBlue::local0", "scalar:short", 0, sizeof(mmvr_local_0e001c3ee146e108), MMVR_STATE_SCALAR_ALIGN(mmvr_local_0e001c3ee146e108), 1);
+    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockInvDiamondEnvBlue::local0", "scalar:short", 0, sizeof(mmvr_local_546870eabc29298b), MMVR_STATE_SCALAR_ALIGN(mmvr_local_546870eabc29298b), 1);
     }
-    sink->block(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockInvDiamondEnvBlue::local0", &mmvr_local_0e001c3ee146e108, sizeof(mmvr_local_0e001c3ee146e108));
+    sink->block(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockInvDiamondEnvBlue::local0", &mmvr_local_546870eabc29298b, sizeof(mmvr_local_546870eabc29298b));
     if(sink->layout) {
-    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockInvDiamondTimer::local0", "scalar:short", 0, sizeof(mmvr_local_3831d3071a16ae19), MMVR_STATE_SCALAR_ALIGN(mmvr_local_3831d3071a16ae19), 1);
+    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockInvDiamondTimer::local0", "scalar:short", 0, sizeof(mmvr_local_6f2d9ee84afc4372), MMVR_STATE_SCALAR_ALIGN(mmvr_local_6f2d9ee84afc4372), 1);
     }
-    sink->block(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockInvDiamondTimer::local0", &mmvr_local_3831d3071a16ae19, sizeof(mmvr_local_3831d3071a16ae19));
+    sink->block(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockInvDiamondTimer::local0", &mmvr_local_6f2d9ee84afc4372, sizeof(mmvr_local_6f2d9ee84afc4372));
     if(sink->layout) {
-    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockInvDiamondTargetIndex::local0", "scalar:short", 0, sizeof(mmvr_local_967ad68e02edb9dc), MMVR_STATE_SCALAR_ALIGN(mmvr_local_967ad68e02edb9dc), 1);
+    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockInvDiamondTargetIndex::local0", "scalar:short", 0, sizeof(mmvr_local_f42f730444713700), MMVR_STATE_SCALAR_ALIGN(mmvr_local_f42f730444713700), 1);
     }
-    sink->block(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockInvDiamondTargetIndex::local0", &mmvr_local_967ad68e02edb9dc, sizeof(mmvr_local_967ad68e02edb9dc));
+    sink->block(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockInvDiamondTargetIndex::local0", &mmvr_local_f42f730444713700, sizeof(mmvr_local_f42f730444713700));
     if(sink->layout) {
-    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockInvDiamondPrimRedTargets::local0", "array:2:scalar:short", 0, sizeof(mmvr_local_4095a068c7fd502f), MMVR_STATE_SCALAR_ALIGN(mmvr_local_4095a068c7fd502f[0]), 2);
-    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockInvDiamondPrimRedTargets::local0[]", "scalar:short", (size_t)((const unsigned char*)&(mmvr_local_4095a068c7fd502f[0])-(const unsigned char*)&(mmvr_local_4095a068c7fd502f)), sizeof(mmvr_local_4095a068c7fd502f[0]), MMVR_STATE_SCALAR_ALIGN(mmvr_local_4095a068c7fd502f[0]), 1);
+    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockInvDiamondPrimRedTargets::local0", "array:2:scalar:short", 0, sizeof(mmvr_local_2217e95cd1ff4ab9), MMVR_STATE_SCALAR_ALIGN(mmvr_local_2217e95cd1ff4ab9[0]), 2);
+    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockInvDiamondPrimRedTargets::local0[]", "scalar:short", (size_t)((const unsigned char*)&(mmvr_local_2217e95cd1ff4ab9[0])-(const unsigned char*)&(mmvr_local_2217e95cd1ff4ab9)), sizeof(mmvr_local_2217e95cd1ff4ab9[0]), MMVR_STATE_SCALAR_ALIGN(mmvr_local_2217e95cd1ff4ab9[0]), 1);
     }
-    sink->block(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockInvDiamondPrimRedTargets::local0", &mmvr_local_4095a068c7fd502f, sizeof(mmvr_local_4095a068c7fd502f));
+    sink->block(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockInvDiamondPrimRedTargets::local0", &mmvr_local_2217e95cd1ff4ab9, sizeof(mmvr_local_2217e95cd1ff4ab9));
     if(sink->layout) {
-    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockInvDiamondPrimGreenTargets::local0", "array:2:scalar:short", 0, sizeof(mmvr_local_335d2fc6ec38f3fd), MMVR_STATE_SCALAR_ALIGN(mmvr_local_335d2fc6ec38f3fd[0]), 2);
-    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockInvDiamondPrimGreenTargets::local0[]", "scalar:short", (size_t)((const unsigned char*)&(mmvr_local_335d2fc6ec38f3fd[0])-(const unsigned char*)&(mmvr_local_335d2fc6ec38f3fd)), sizeof(mmvr_local_335d2fc6ec38f3fd[0]), MMVR_STATE_SCALAR_ALIGN(mmvr_local_335d2fc6ec38f3fd[0]), 1);
+    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockInvDiamondPrimGreenTargets::local0", "array:2:scalar:short", 0, sizeof(mmvr_local_722c2f46dbf6eec3), MMVR_STATE_SCALAR_ALIGN(mmvr_local_722c2f46dbf6eec3[0]), 2);
+    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockInvDiamondPrimGreenTargets::local0[]", "scalar:short", (size_t)((const unsigned char*)&(mmvr_local_722c2f46dbf6eec3[0])-(const unsigned char*)&(mmvr_local_722c2f46dbf6eec3)), sizeof(mmvr_local_722c2f46dbf6eec3[0]), MMVR_STATE_SCALAR_ALIGN(mmvr_local_722c2f46dbf6eec3[0]), 1);
     }
-    sink->block(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockInvDiamondPrimGreenTargets::local0", &mmvr_local_335d2fc6ec38f3fd, sizeof(mmvr_local_335d2fc6ec38f3fd));
+    sink->block(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockInvDiamondPrimGreenTargets::local0", &mmvr_local_722c2f46dbf6eec3, sizeof(mmvr_local_722c2f46dbf6eec3));
     if(sink->layout) {
-    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockInvDiamondPrimBlueTargets::local0", "array:2:scalar:short", 0, sizeof(mmvr_local_784d05d05343482e), MMVR_STATE_SCALAR_ALIGN(mmvr_local_784d05d05343482e[0]), 2);
-    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockInvDiamondPrimBlueTargets::local0[]", "scalar:short", (size_t)((const unsigned char*)&(mmvr_local_784d05d05343482e[0])-(const unsigned char*)&(mmvr_local_784d05d05343482e)), sizeof(mmvr_local_784d05d05343482e[0]), MMVR_STATE_SCALAR_ALIGN(mmvr_local_784d05d05343482e[0]), 1);
+    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockInvDiamondPrimBlueTargets::local0", "array:2:scalar:short", 0, sizeof(mmvr_local_f54093c720e198d9), MMVR_STATE_SCALAR_ALIGN(mmvr_local_f54093c720e198d9[0]), 2);
+    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockInvDiamondPrimBlueTargets::local0[]", "scalar:short", (size_t)((const unsigned char*)&(mmvr_local_f54093c720e198d9[0])-(const unsigned char*)&(mmvr_local_f54093c720e198d9)), sizeof(mmvr_local_f54093c720e198d9[0]), MMVR_STATE_SCALAR_ALIGN(mmvr_local_f54093c720e198d9[0]), 1);
     }
-    sink->block(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockInvDiamondPrimBlueTargets::local0", &mmvr_local_784d05d05343482e, sizeof(mmvr_local_784d05d05343482e));
+    sink->block(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockInvDiamondPrimBlueTargets::local0", &mmvr_local_f54093c720e198d9, sizeof(mmvr_local_f54093c720e198d9));
     if(sink->layout) {
-    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockInvDiamondEnvRedTargets::local0", "array:2:scalar:short", 0, sizeof(mmvr_local_04da8a2496f3edff), MMVR_STATE_SCALAR_ALIGN(mmvr_local_04da8a2496f3edff[0]), 2);
-    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockInvDiamondEnvRedTargets::local0[]", "scalar:short", (size_t)((const unsigned char*)&(mmvr_local_04da8a2496f3edff[0])-(const unsigned char*)&(mmvr_local_04da8a2496f3edff)), sizeof(mmvr_local_04da8a2496f3edff[0]), MMVR_STATE_SCALAR_ALIGN(mmvr_local_04da8a2496f3edff[0]), 1);
+    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockInvDiamondEnvRedTargets::local0", "array:2:scalar:short", 0, sizeof(mmvr_local_e7870f4f6107df75), MMVR_STATE_SCALAR_ALIGN(mmvr_local_e7870f4f6107df75[0]), 2);
+    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockInvDiamondEnvRedTargets::local0[]", "scalar:short", (size_t)((const unsigned char*)&(mmvr_local_e7870f4f6107df75[0])-(const unsigned char*)&(mmvr_local_e7870f4f6107df75)), sizeof(mmvr_local_e7870f4f6107df75[0]), MMVR_STATE_SCALAR_ALIGN(mmvr_local_e7870f4f6107df75[0]), 1);
     }
-    sink->block(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockInvDiamondEnvRedTargets::local0", &mmvr_local_04da8a2496f3edff, sizeof(mmvr_local_04da8a2496f3edff));
+    sink->block(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockInvDiamondEnvRedTargets::local0", &mmvr_local_e7870f4f6107df75, sizeof(mmvr_local_e7870f4f6107df75));
     if(sink->layout) {
-    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockInvDiamondEnvGreenTargets::local0", "array:2:scalar:short", 0, sizeof(mmvr_local_d3f601d6265fd5ec), MMVR_STATE_SCALAR_ALIGN(mmvr_local_d3f601d6265fd5ec[0]), 2);
-    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockInvDiamondEnvGreenTargets::local0[]", "scalar:short", (size_t)((const unsigned char*)&(mmvr_local_d3f601d6265fd5ec[0])-(const unsigned char*)&(mmvr_local_d3f601d6265fd5ec)), sizeof(mmvr_local_d3f601d6265fd5ec[0]), MMVR_STATE_SCALAR_ALIGN(mmvr_local_d3f601d6265fd5ec[0]), 1);
+    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockInvDiamondEnvGreenTargets::local0", "array:2:scalar:short", 0, sizeof(mmvr_local_84644945eb2b8d19), MMVR_STATE_SCALAR_ALIGN(mmvr_local_84644945eb2b8d19[0]), 2);
+    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockInvDiamondEnvGreenTargets::local0[]", "scalar:short", (size_t)((const unsigned char*)&(mmvr_local_84644945eb2b8d19[0])-(const unsigned char*)&(mmvr_local_84644945eb2b8d19)), sizeof(mmvr_local_84644945eb2b8d19[0]), MMVR_STATE_SCALAR_ALIGN(mmvr_local_84644945eb2b8d19[0]), 1);
     }
-    sink->block(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockInvDiamondEnvGreenTargets::local0", &mmvr_local_d3f601d6265fd5ec, sizeof(mmvr_local_d3f601d6265fd5ec));
+    sink->block(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockInvDiamondEnvGreenTargets::local0", &mmvr_local_84644945eb2b8d19, sizeof(mmvr_local_84644945eb2b8d19));
     if(sink->layout) {
-    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockInvDiamondEnvBlueTargets::local0", "array:2:scalar:short", 0, sizeof(mmvr_local_9e5fbd7a505ce667), MMVR_STATE_SCALAR_ALIGN(mmvr_local_9e5fbd7a505ce667[0]), 2);
-    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockInvDiamondEnvBlueTargets::local0[]", "scalar:short", (size_t)((const unsigned char*)&(mmvr_local_9e5fbd7a505ce667[0])-(const unsigned char*)&(mmvr_local_9e5fbd7a505ce667)), sizeof(mmvr_local_9e5fbd7a505ce667[0]), MMVR_STATE_SCALAR_ALIGN(mmvr_local_9e5fbd7a505ce667[0]), 1);
+    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockInvDiamondEnvBlueTargets::local0", "array:2:scalar:short", 0, sizeof(mmvr_local_371ad4e1a295e836), MMVR_STATE_SCALAR_ALIGN(mmvr_local_371ad4e1a295e836[0]), 2);
+    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockInvDiamondEnvBlueTargets::local0[]", "scalar:short", (size_t)((const unsigned char*)&(mmvr_local_371ad4e1a295e836[0])-(const unsigned char*)&(mmvr_local_371ad4e1a295e836)), sizeof(mmvr_local_371ad4e1a295e836[0]), MMVR_STATE_SCALAR_ALIGN(mmvr_local_371ad4e1a295e836[0]), 1);
     }
-    sink->block(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockInvDiamondEnvBlueTargets::local0", &mmvr_local_9e5fbd7a505ce667, sizeof(mmvr_local_9e5fbd7a505ce667));
+    sink->block(sink->context, "code/z_parameter.c::Interface_DrawClock::sClockInvDiamondEnvBlueTargets::local0", &mmvr_local_371ad4e1a295e836, sizeof(mmvr_local_371ad4e1a295e836));
     if(sink->layout) {
-    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sFinalHoursClockDigitsRedTargets::local0", "array:2:scalar:short", 0, sizeof(mmvr_local_b08c586d34c74503), MMVR_STATE_SCALAR_ALIGN(mmvr_local_b08c586d34c74503[0]), 2);
-    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sFinalHoursClockDigitsRedTargets::local0[]", "scalar:short", (size_t)((const unsigned char*)&(mmvr_local_b08c586d34c74503[0])-(const unsigned char*)&(mmvr_local_b08c586d34c74503)), sizeof(mmvr_local_b08c586d34c74503[0]), MMVR_STATE_SCALAR_ALIGN(mmvr_local_b08c586d34c74503[0]), 1);
+    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sFinalHoursClockDigitsRedTargets::local0", "array:2:scalar:short", 0, sizeof(mmvr_local_ddec4b6720e8bae7), MMVR_STATE_SCALAR_ALIGN(mmvr_local_ddec4b6720e8bae7[0]), 2);
+    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sFinalHoursClockDigitsRedTargets::local0[]", "scalar:short", (size_t)((const unsigned char*)&(mmvr_local_ddec4b6720e8bae7[0])-(const unsigned char*)&(mmvr_local_ddec4b6720e8bae7)), sizeof(mmvr_local_ddec4b6720e8bae7[0]), MMVR_STATE_SCALAR_ALIGN(mmvr_local_ddec4b6720e8bae7[0]), 1);
     }
-    sink->block(sink->context, "code/z_parameter.c::Interface_DrawClock::sFinalHoursClockDigitsRedTargets::local0", &mmvr_local_b08c586d34c74503, sizeof(mmvr_local_b08c586d34c74503));
+    sink->block(sink->context, "code/z_parameter.c::Interface_DrawClock::sFinalHoursClockDigitsRedTargets::local0", &mmvr_local_ddec4b6720e8bae7, sizeof(mmvr_local_ddec4b6720e8bae7));
     if(sink->layout) {
-    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sFinalHoursClockFrameEnvRedTargets::local0", "array:2:scalar:short", 0, sizeof(mmvr_local_71048874c053aeea), MMVR_STATE_SCALAR_ALIGN(mmvr_local_71048874c053aeea[0]), 2);
-    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sFinalHoursClockFrameEnvRedTargets::local0[]", "scalar:short", (size_t)((const unsigned char*)&(mmvr_local_71048874c053aeea[0])-(const unsigned char*)&(mmvr_local_71048874c053aeea)), sizeof(mmvr_local_71048874c053aeea[0]), MMVR_STATE_SCALAR_ALIGN(mmvr_local_71048874c053aeea[0]), 1);
+    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sFinalHoursClockFrameEnvRedTargets::local0", "array:2:scalar:short", 0, sizeof(mmvr_local_4c70eff9e9f481f5), MMVR_STATE_SCALAR_ALIGN(mmvr_local_4c70eff9e9f481f5[0]), 2);
+    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sFinalHoursClockFrameEnvRedTargets::local0[]", "scalar:short", (size_t)((const unsigned char*)&(mmvr_local_4c70eff9e9f481f5[0])-(const unsigned char*)&(mmvr_local_4c70eff9e9f481f5)), sizeof(mmvr_local_4c70eff9e9f481f5[0]), MMVR_STATE_SCALAR_ALIGN(mmvr_local_4c70eff9e9f481f5[0]), 1);
     }
-    sink->block(sink->context, "code/z_parameter.c::Interface_DrawClock::sFinalHoursClockFrameEnvRedTargets::local0", &mmvr_local_71048874c053aeea, sizeof(mmvr_local_71048874c053aeea));
+    sink->block(sink->context, "code/z_parameter.c::Interface_DrawClock::sFinalHoursClockFrameEnvRedTargets::local0", &mmvr_local_4c70eff9e9f481f5, sizeof(mmvr_local_4c70eff9e9f481f5));
     if(sink->layout) {
-    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sFinalHoursClockFrameEnvGreenTargets::local0", "array:2:scalar:short", 0, sizeof(mmvr_local_d25e5f3cfb4ac274), MMVR_STATE_SCALAR_ALIGN(mmvr_local_d25e5f3cfb4ac274[0]), 2);
-    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sFinalHoursClockFrameEnvGreenTargets::local0[]", "scalar:short", (size_t)((const unsigned char*)&(mmvr_local_d25e5f3cfb4ac274[0])-(const unsigned char*)&(mmvr_local_d25e5f3cfb4ac274)), sizeof(mmvr_local_d25e5f3cfb4ac274[0]), MMVR_STATE_SCALAR_ALIGN(mmvr_local_d25e5f3cfb4ac274[0]), 1);
+    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sFinalHoursClockFrameEnvGreenTargets::local0", "array:2:scalar:short", 0, sizeof(mmvr_local_13278bf70c0b5066), MMVR_STATE_SCALAR_ALIGN(mmvr_local_13278bf70c0b5066[0]), 2);
+    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sFinalHoursClockFrameEnvGreenTargets::local0[]", "scalar:short", (size_t)((const unsigned char*)&(mmvr_local_13278bf70c0b5066[0])-(const unsigned char*)&(mmvr_local_13278bf70c0b5066)), sizeof(mmvr_local_13278bf70c0b5066[0]), MMVR_STATE_SCALAR_ALIGN(mmvr_local_13278bf70c0b5066[0]), 1);
     }
-    sink->block(sink->context, "code/z_parameter.c::Interface_DrawClock::sFinalHoursClockFrameEnvGreenTargets::local0", &mmvr_local_d25e5f3cfb4ac274, sizeof(mmvr_local_d25e5f3cfb4ac274));
+    sink->block(sink->context, "code/z_parameter.c::Interface_DrawClock::sFinalHoursClockFrameEnvGreenTargets::local0", &mmvr_local_13278bf70c0b5066, sizeof(mmvr_local_13278bf70c0b5066));
     if(sink->layout) {
-    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sFinalHoursClockFrameEnvBlueTargets::local0", "array:2:scalar:short", 0, sizeof(mmvr_local_1c46deaaec0829e8), MMVR_STATE_SCALAR_ALIGN(mmvr_local_1c46deaaec0829e8[0]), 2);
-    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sFinalHoursClockFrameEnvBlueTargets::local0[]", "scalar:short", (size_t)((const unsigned char*)&(mmvr_local_1c46deaaec0829e8[0])-(const unsigned char*)&(mmvr_local_1c46deaaec0829e8)), sizeof(mmvr_local_1c46deaaec0829e8[0]), MMVR_STATE_SCALAR_ALIGN(mmvr_local_1c46deaaec0829e8[0]), 1);
+    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sFinalHoursClockFrameEnvBlueTargets::local0", "array:2:scalar:short", 0, sizeof(mmvr_local_49ada5b467d7dd8d), MMVR_STATE_SCALAR_ALIGN(mmvr_local_49ada5b467d7dd8d[0]), 2);
+    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sFinalHoursClockFrameEnvBlueTargets::local0[]", "scalar:short", (size_t)((const unsigned char*)&(mmvr_local_49ada5b467d7dd8d[0])-(const unsigned char*)&(mmvr_local_49ada5b467d7dd8d)), sizeof(mmvr_local_49ada5b467d7dd8d[0]), MMVR_STATE_SCALAR_ALIGN(mmvr_local_49ada5b467d7dd8d[0]), 1);
     }
-    sink->block(sink->context, "code/z_parameter.c::Interface_DrawClock::sFinalHoursClockFrameEnvBlueTargets::local0", &mmvr_local_1c46deaaec0829e8, sizeof(mmvr_local_1c46deaaec0829e8));
+    sink->block(sink->context, "code/z_parameter.c::Interface_DrawClock::sFinalHoursClockFrameEnvBlueTargets::local0", &mmvr_local_49ada5b467d7dd8d, sizeof(mmvr_local_49ada5b467d7dd8d));
     if(sink->layout) {
-    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sFinalHoursDigitTextures::local0", "array:11:pointer:scalar:void", 0, sizeof(mmvr_local_d75e3c5813442b7a), MMVR_STATE_ALIGN_TYPE(void*), 11);
-    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sFinalHoursDigitTextures::local0[]", "pointer:scalar:void", (size_t)((const unsigned char*)&(mmvr_local_d75e3c5813442b7a[0])-(const unsigned char*)&(mmvr_local_d75e3c5813442b7a)), sizeof(mmvr_local_d75e3c5813442b7a[0]), MMVR_STATE_ALIGN_TYPE(void*), 1);
+    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sFinalHoursDigitTextures::local0", "array:11:pointer:scalar:void", 0, sizeof(mmvr_local_d6a53d82c11f8ec9), MMVR_STATE_ALIGN_TYPE(void*), 11);
+    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sFinalHoursDigitTextures::local0[]", "pointer:scalar:void", (size_t)((const unsigned char*)&(mmvr_local_d6a53d82c11f8ec9[0])-(const unsigned char*)&(mmvr_local_d6a53d82c11f8ec9)), sizeof(mmvr_local_d6a53d82c11f8ec9[0]), MMVR_STATE_ALIGN_TYPE(void*), 1);
     }
-    sink->block(sink->context, "code/z_parameter.c::Interface_DrawClock::sFinalHoursDigitTextures::local0", &mmvr_local_d75e3c5813442b7a, sizeof(mmvr_local_d75e3c5813442b7a));
+    sink->block(sink->context, "code/z_parameter.c::Interface_DrawClock::sFinalHoursDigitTextures::local0", &mmvr_local_d6a53d82c11f8ec9, sizeof(mmvr_local_d6a53d82c11f8ec9));
     for (size_t mmvr_i0=0; mmvr_i0<11; ++mmvr_i0) {
-    sink->pointer(sink->context, (const void*)&(mmvr_local_d75e3c5813442b7a[mmvr_i0]), 0, "code/z_parameter.c::Interface_DrawClock::sFinalHoursDigitTextures::local0[]");
+    sink->pointer(sink->context, (const void*)&(mmvr_local_d6a53d82c11f8ec9[mmvr_i0]), 0, "code/z_parameter.c::Interface_DrawClock::sFinalHoursDigitTextures::local0[]");
     }
     if(sink->layout) {
-    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sFinalHoursDigitSlotPosXOffset::local0", "array:8:scalar:short", 0, sizeof(mmvr_local_bd837720da19e738), MMVR_STATE_SCALAR_ALIGN(mmvr_local_bd837720da19e738[0]), 8);
-    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sFinalHoursDigitSlotPosXOffset::local0[]", "scalar:short", (size_t)((const unsigned char*)&(mmvr_local_bd837720da19e738[0])-(const unsigned char*)&(mmvr_local_bd837720da19e738)), sizeof(mmvr_local_bd837720da19e738[0]), MMVR_STATE_SCALAR_ALIGN(mmvr_local_bd837720da19e738[0]), 1);
+    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sFinalHoursDigitSlotPosXOffset::local0", "array:8:scalar:short", 0, sizeof(mmvr_local_a2501aaadf321526), MMVR_STATE_SCALAR_ALIGN(mmvr_local_a2501aaadf321526[0]), 8);
+    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawClock::sFinalHoursDigitSlotPosXOffset::local0[]", "scalar:short", (size_t)((const unsigned char*)&(mmvr_local_a2501aaadf321526[0])-(const unsigned char*)&(mmvr_local_a2501aaadf321526)), sizeof(mmvr_local_a2501aaadf321526[0]), MMVR_STATE_SCALAR_ALIGN(mmvr_local_a2501aaadf321526[0]), 1);
     }
-    sink->block(sink->context, "code/z_parameter.c::Interface_DrawClock::sFinalHoursDigitSlotPosXOffset::local0", &mmvr_local_bd837720da19e738, sizeof(mmvr_local_bd837720da19e738));
+    sink->block(sink->context, "code/z_parameter.c::Interface_DrawClock::sFinalHoursDigitSlotPosXOffset::local0", &mmvr_local_a2501aaadf321526, sizeof(mmvr_local_a2501aaadf321526));
     if(sink->layout) {
-    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawTimers::sTimerStateTimer::local0", "scalar:short", 0, sizeof(mmvr_local_b20bd4b94b63eea8), MMVR_STATE_SCALAR_ALIGN(mmvr_local_b20bd4b94b63eea8), 1);
+    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawTimers::sTimerStateTimer::local0", "scalar:short", 0, sizeof(mmvr_local_1f96ee02f39acd35), MMVR_STATE_SCALAR_ALIGN(mmvr_local_1f96ee02f39acd35), 1);
     }
-    sink->block(sink->context, "code/z_parameter.c::Interface_DrawTimers::sTimerStateTimer::local0", &mmvr_local_b20bd4b94b63eea8, sizeof(mmvr_local_b20bd4b94b63eea8));
+    sink->block(sink->context, "code/z_parameter.c::Interface_DrawTimers::sTimerStateTimer::local0", &mmvr_local_1f96ee02f39acd35, sizeof(mmvr_local_1f96ee02f39acd35));
     if(sink->layout) {
-    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawTimers::sTimerDigits::local0", "array:8:scalar:short", 0, sizeof(mmvr_local_744a255ff0765ced), MMVR_STATE_SCALAR_ALIGN(mmvr_local_744a255ff0765ced[0]), 8);
-    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawTimers::sTimerDigits::local0[]", "scalar:short", (size_t)((const unsigned char*)&(mmvr_local_744a255ff0765ced[0])-(const unsigned char*)&(mmvr_local_744a255ff0765ced)), sizeof(mmvr_local_744a255ff0765ced[0]), MMVR_STATE_SCALAR_ALIGN(mmvr_local_744a255ff0765ced[0]), 1);
+    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawTimers::sTimerDigits::local0", "array:8:scalar:short", 0, sizeof(mmvr_local_223e1f22468611e4), MMVR_STATE_SCALAR_ALIGN(mmvr_local_223e1f22468611e4[0]), 8);
+    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawTimers::sTimerDigits::local0[]", "scalar:short", (size_t)((const unsigned char*)&(mmvr_local_223e1f22468611e4[0])-(const unsigned char*)&(mmvr_local_223e1f22468611e4)), sizeof(mmvr_local_223e1f22468611e4[0]), MMVR_STATE_SCALAR_ALIGN(mmvr_local_223e1f22468611e4[0]), 1);
     }
-    sink->block(sink->context, "code/z_parameter.c::Interface_DrawTimers::sTimerDigits::local0", &mmvr_local_744a255ff0765ced, sizeof(mmvr_local_744a255ff0765ced));
+    sink->block(sink->context, "code/z_parameter.c::Interface_DrawTimers::sTimerDigits::local0", &mmvr_local_223e1f22468611e4, sizeof(mmvr_local_223e1f22468611e4));
     if(sink->layout) {
-    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawTimers::sTimerBeepSfxSeconds::local0", "scalar:short", 0, sizeof(mmvr_local_5647ad49df8824c2), MMVR_STATE_SCALAR_ALIGN(mmvr_local_5647ad49df8824c2), 1);
+    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawTimers::sTimerBeepSfxSeconds::local0", "scalar:short", 0, sizeof(mmvr_local_967ec668edcb7831), MMVR_STATE_SCALAR_ALIGN(mmvr_local_967ec668edcb7831), 1);
     }
-    sink->block(sink->context, "code/z_parameter.c::Interface_DrawTimers::sTimerBeepSfxSeconds::local0", &mmvr_local_5647ad49df8824c2, sizeof(mmvr_local_5647ad49df8824c2));
+    sink->block(sink->context, "code/z_parameter.c::Interface_DrawTimers::sTimerBeepSfxSeconds::local0", &mmvr_local_967ec668edcb7831, sizeof(mmvr_local_967ec668edcb7831));
     if(sink->layout) {
-    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawTimers::sTimerDigitsOffsetX::local0", "array:8:scalar:short", 0, sizeof(mmvr_local_4c6e383d8ec30e3b), MMVR_STATE_SCALAR_ALIGN(mmvr_local_4c6e383d8ec30e3b[0]), 8);
-    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawTimers::sTimerDigitsOffsetX::local0[]", "scalar:short", (size_t)((const unsigned char*)&(mmvr_local_4c6e383d8ec30e3b[0])-(const unsigned char*)&(mmvr_local_4c6e383d8ec30e3b)), sizeof(mmvr_local_4c6e383d8ec30e3b[0]), MMVR_STATE_SCALAR_ALIGN(mmvr_local_4c6e383d8ec30e3b[0]), 1);
+    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawTimers::sTimerDigitsOffsetX::local0", "array:8:scalar:short", 0, sizeof(mmvr_local_07ab91364bd3c510), MMVR_STATE_SCALAR_ALIGN(mmvr_local_07ab91364bd3c510[0]), 8);
+    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawTimers::sTimerDigitsOffsetX::local0[]", "scalar:short", (size_t)((const unsigned char*)&(mmvr_local_07ab91364bd3c510[0])-(const unsigned char*)&(mmvr_local_07ab91364bd3c510)), sizeof(mmvr_local_07ab91364bd3c510[0]), MMVR_STATE_SCALAR_ALIGN(mmvr_local_07ab91364bd3c510[0]), 1);
     }
-    sink->block(sink->context, "code/z_parameter.c::Interface_DrawTimers::sTimerDigitsOffsetX::local0", &mmvr_local_4c6e383d8ec30e3b, sizeof(mmvr_local_4c6e383d8ec30e3b));
+    sink->block(sink->context, "code/z_parameter.c::Interface_DrawTimers::sTimerDigitsOffsetX::local0", &mmvr_local_07ab91364bd3c510, sizeof(mmvr_local_07ab91364bd3c510));
     if(sink->layout) {
-    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawTimers::sTimerDigitsWidth::local0", "array:8:scalar:short", 0, sizeof(mmvr_local_0287d5a197c98458), MMVR_STATE_SCALAR_ALIGN(mmvr_local_0287d5a197c98458[0]), 8);
-    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawTimers::sTimerDigitsWidth::local0[]", "scalar:short", (size_t)((const unsigned char*)&(mmvr_local_0287d5a197c98458[0])-(const unsigned char*)&(mmvr_local_0287d5a197c98458)), sizeof(mmvr_local_0287d5a197c98458[0]), MMVR_STATE_SCALAR_ALIGN(mmvr_local_0287d5a197c98458[0]), 1);
+    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawTimers::sTimerDigitsWidth::local0", "array:8:scalar:short", 0, sizeof(mmvr_local_4ee46772b2c1a898), MMVR_STATE_SCALAR_ALIGN(mmvr_local_4ee46772b2c1a898[0]), 8);
+    sink->layout(sink->context, "code/z_parameter.c::Interface_DrawTimers::sTimerDigitsWidth::local0[]", "scalar:short", (size_t)((const unsigned char*)&(mmvr_local_4ee46772b2c1a898[0])-(const unsigned char*)&(mmvr_local_4ee46772b2c1a898)), sizeof(mmvr_local_4ee46772b2c1a898[0]), MMVR_STATE_SCALAR_ALIGN(mmvr_local_4ee46772b2c1a898[0]), 1);
     }
-    sink->block(sink->context, "code/z_parameter.c::Interface_DrawTimers::sTimerDigitsWidth::local0", &mmvr_local_0287d5a197c98458, sizeof(mmvr_local_0287d5a197c98458));
+    sink->block(sink->context, "code/z_parameter.c::Interface_DrawTimers::sTimerDigitsWidth::local0", &mmvr_local_4ee46772b2c1a898, sizeof(mmvr_local_4ee46772b2c1a898));
     if(sink->layout) {
-    sink->layout(sink->context, "code/z_parameter.c::Interface_Update::sIsSunsPlayedAtDay::local0", "scalar:unsigned char", 0, sizeof(mmvr_local_1c40393dbd32072f), MMVR_STATE_SCALAR_ALIGN(mmvr_local_1c40393dbd32072f), 1);
+    sink->layout(sink->context, "code/z_parameter.c::Interface_Update::sIsSunsPlayedAtDay::local0", "scalar:unsigned char", 0, sizeof(mmvr_local_72057a74538ee46c), MMVR_STATE_SCALAR_ALIGN(mmvr_local_72057a74538ee46c), 1);
     }
-    sink->block(sink->context, "code/z_parameter.c::Interface_Update::sIsSunsPlayedAtDay::local0", &mmvr_local_1c40393dbd32072f, sizeof(mmvr_local_1c40393dbd32072f));
+    sink->block(sink->context, "code/z_parameter.c::Interface_Update::sIsSunsPlayedAtDay::local0", &mmvr_local_72057a74538ee46c, sizeof(mmvr_local_72057a74538ee46c));
     if(sink->layout) {
-    sink->layout(sink->context, "code/z_parameter.c::Interface_Update::sPrevTimeSpeed::local0", "scalar:short", 0, sizeof(mmvr_local_0f54f0f83599fbf1), MMVR_STATE_SCALAR_ALIGN(mmvr_local_0f54f0f83599fbf1), 1);
+    sink->layout(sink->context, "code/z_parameter.c::Interface_Update::sPrevTimeSpeed::local0", "scalar:short", 0, sizeof(mmvr_local_c70a0c4f48b2e909), MMVR_STATE_SCALAR_ALIGN(mmvr_local_c70a0c4f48b2e909), 1);
     }
-    sink->block(sink->context, "code/z_parameter.c::Interface_Update::sPrevTimeSpeed::local0", &mmvr_local_0f54f0f83599fbf1, sizeof(mmvr_local_0f54f0f83599fbf1));
+    sink->block(sink->context, "code/z_parameter.c::Interface_Update::sPrevTimeSpeed::local0", &mmvr_local_c70a0c4f48b2e909, sizeof(mmvr_local_c70a0c4f48b2e909));
     sink->function(sink->context, "code/z_parameter.c::Gfx_DrawTexRectRGBA16", (void (*)(void))Gfx_DrawTexRectRGBA16);
     sink->function(sink->context, "code/z_parameter.c::Gfx_DrawTexRectIA8", (void (*)(void))Gfx_DrawTexRectIA8);
     sink->function(sink->context, "code/z_parameter.c::Gfx_DrawTexRectIA16_DropShadow", (void (*)(void))Gfx_DrawTexRectIA16_DropShadow);

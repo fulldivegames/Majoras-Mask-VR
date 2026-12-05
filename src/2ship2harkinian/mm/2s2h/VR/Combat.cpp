@@ -643,6 +643,10 @@ void ProcessSwordEquip(PlayState* play, bool enabled) {
     static mmvr::DoubleTap equipTap;
     const double now = std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count();
     auto* equipPlayer = GET_PLAYER(play);
+    if (MMVR_HookshotPullActive(equipPlayer)) {
+        equipTap.Reset();
+        return;
+    }
     auto& equipInput = *CONTROLLER1(&play->state);
     const int selected = SelectedItem(play);
     const bool maskAction =

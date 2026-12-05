@@ -272,7 +272,9 @@ inline void Draw(ImDrawList& list, const UiDrawFrame& frame, ImTextureID frameTe
                     { "Bow and movement", "Optional draw-hand fine aiming; bow drawing keeps masks on.", "Fixed Goron ladders and gentler Zora water exits." },
                     { "Masks", "Giant's Mask only equips in its arena; removal stays available.", "Wearable overlays default off; worn Bunny Hood stays hidden." },
                     { "Story cutscenes", "Romani aliens, Mikau farewell and stolen-mask story use theater.", "Improved private debug starters, text validation and recovery." },
-                    { "Diagnostics and private tools", "Periodic diagnostic writes run off the frame thread.", "Private debug builds include a Gibdo enemy spawner." }
+                    { "Diagnostics and private tools", "Periodic diagnostic writes run off the frame thread.", "Private debug builds include a Gibdo enemy spawner." },
+                    { "v0.37 - Sword and hookshot hotfixes", "Fixed sword restoration after changing forms.", "Owned upgrades stay consistent with inventory." },
+                    { "Hookshot travel", "Item, grab and climb inputs cannot interrupt an active pull.", "Normal firing, retraction and landing are retained." }
                 };
                 static_assert(std::size(notes) == ReleaseNotesCount);
                 const auto& note = notes[i - ReleaseNotesFirstRow];

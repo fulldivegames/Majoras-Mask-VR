@@ -14,7 +14,7 @@ static void NativeActionTest(PlayState* play,const Player& baseline,std::ostream
  auto prepare=[&](){*p=baseline;gSaveContext=save;play->msgCtx=msg;play->msgCtx.msgMode=MSGMODE_NONE;sPictoState=PICTO_BOX_STATE_OFF;play->actorCtx.flags=flags&~ACTORCTX_FLAG_PICTO_BOX_ON;
   p->transformation=PLAYER_FORM_HUMAN;gSaveContext.save.playerForm=PLAYER_FORM_HUMAN;p->stateFlags1=p->stateFlags2=p->stateFlags3=0;p->actionFunc=Player_Action_Idle;p->csAction=PLAYER_CSACTION_NONE;p->heldActor=p->actor.child=nullptr;p->actor.bgCheckFlags|=BGCHECKFLAG_GROUND;p->currentMask=PLAYER_MASK_NONE;
   p->heldItemId=ITEM_NONE;p->heldItemAction=p->itemAction=PLAYER_IA_NONE;p->getItemDrawIdPlusOne=0;controls={};mmvrgame::ClearItemSelection();
-  BUTTON_ITEM_EQUIP(0,EQUIP_SLOT_B)=ITEM_SWORD_KOKIRI;gSaveContext.buttonStatus[EQUIP_SLOT_B]=BTN_ENABLED;gSaveContext.bButtonStatus=BTN_ENABLED;};
+  SET_EQUIP_VALUE(EQUIP_TYPE_SWORD,EQUIP_VALUE_SWORD_KOKIRI);BUTTON_ITEM_EQUIP(0,EQUIP_SLOT_B)=ITEM_SWORD_KOKIRI;gSaveContext.buttonStatus[EQUIP_SLOT_B]=BTN_ENABLED;gSaveContext.bButtonStatus=BTN_ENABLED;};
  log<<",\"swordEquipGesture\":[";
  for(int legacy=0;legacy<2;++legacy){
   prepare();mmvr::GetSettings().Set(mmvr::Setting::DoubleTapSwordEquip,legacy);
@@ -62,7 +62,7 @@ static void NativeActionTest(PlayState* play,const Player& baseline,std::ostream
  log<<"],\"maskSwordSlots\":[";
  for(int mask=0;mask<3;++mask)for(int sword=ITEM_SWORD_KOKIRI;sword<=ITEM_SWORD_GILDED;++sword)for(int left=0;left<2;++left){
   prepare();mmvr::GetSettings().Set(mmvr::Setting::SwordLeftHanded,left);p->currentMask=masks[mask];gSaveContext.save.equippedMask=masks[mask];
-  BUTTON_ITEM_EQUIP(0,EQUIP_SLOT_B)=sword;play->interfaceCtx.bButtonPlayerDoAction=actions[mask];play->interfaceCtx.bButtonPlayerDoActionActive=true;
+  SET_EQUIP_VALUE(EQUIP_TYPE_SWORD,sword-ITEM_SWORD_KOKIRI+EQUIP_VALUE_SWORD_KOKIRI);BUTTON_ITEM_EQUIP(0,EQUIP_SLOT_B)=sword;play->interfaceCtx.bButtonPlayerDoAction=actions[mask];play->interfaceCtx.bButtonPlayerDoActionActive=true;
   const auto nativeAction=Player_GetItemOnButton(play,p,EQUIP_SLOT_B);const int slotItem=mmvrgame::WheelSlotItem(play,48);
   bool icon=slotItem==sword;bool selected=mmvrgame::SelectItem(play,48,slotItem)&&p->heldItemId==sword&&Player_GetMeleeWeaponHeld(p)!=PLAYER_MELEEWEAPON_NONE;
   bool preserved=p->currentMask==masks[mask]&&gSaveContext.save.equippedMask==masks[mask];mmvrgame::StowItem(play);

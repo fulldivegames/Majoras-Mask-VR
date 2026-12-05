@@ -1,5 +1,6 @@
 #pragma once
 #ifdef MMVR_LOCAL_TEST_TOOLS
+#include "TestSwordEquipment.h"
 #include "ship/resource/ResourceLookupChecks.h"
 extern "C" {
 #include "overlays/gamestates/ovl_file_choose/z_file_select.h"
@@ -364,7 +365,7 @@ static mmvr::Pad NativeTestInput(){
   }
   NativeScreenFadeLifecycle(gPlayState,playTicks);
   if(playTicks==100||playTicks==130)pad.buttons=BTN_B;
-  if(playTicks==115)MMVR_PlayerEquipSword(gPlayState,GET_PLAYER(gPlayState),ITEM_SWORD_GILDED);
+  if(playTicks==115)NativeEquipTestSword(gPlayState,GET_PLAYER(gPlayState),ITEM_SWORD_GILDED);
   if(playTicks==140){BUTTON_ITEM_EQUIP(0,EQUIP_SLOT_C_DOWN)=ITEM_SWORD_GREAT_FAIRY;C_SLOT_EQUIP(0,EQUIP_SLOT_C_DOWN)=SLOT_SWORD_GREAT_FAIRY;}
   if(playTicks==145||playTicks==165)pad.buttons=BTN_CDOWN;
   if(playTicks==175){NativeCombatFixture(gPlayState);NativeCombatPipeline(gPlayState);mmvrgame::VerifyCrossPosts();NativeHudGeometry(gPlayState);NativeResourcePerformance();NativeBirdInterpolation(gPlayState);}

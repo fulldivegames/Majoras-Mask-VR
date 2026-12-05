@@ -36,7 +36,7 @@ static void NativeGiantTest(PlayState* play,const Player& baseline,std::ostream&
   p->actionFunc=Player_Action_Idle;p->csAction=PLAYER_CSACTION_NONE;p->stateFlags1=p->stateFlags2=p->stateFlags3=0;
   p->heldActor=p->actor.child=nullptr;p->focusActor=nullptr;p->getItemDrawIdPlusOne=0;p->heldItemAction=p->itemAction=PLAYER_IA_NONE;p->heldItemId=ITEM_NONE;p->meleeWeaponState=PLAYER_MELEE_WEAPON_STATE_0;
   *CONTROLLER1(&play->state)={};mmvrgame::ClearTracking();mmvrgame::ClearItemSelection();tuning.Set(mmvr::Setting::SwordLeftHanded,1-hand);
-  MMVR_PlayerEquipSword(play,p,ITEM_SWORD_GILDED);MMVR_CameraCoordinateBoundary(play);draw();
+  NativeEquipTestSword(play,p,ITEM_SWORD_GILDED);MMVR_CameraCoordinateBoundary(play);draw();
  };
  log<<",\"giantPhysical\":[";
  for(int hand=0;hand<2;++hand){

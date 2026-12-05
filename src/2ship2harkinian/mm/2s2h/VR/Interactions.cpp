@@ -284,7 +284,9 @@ bool TrackedMuzzle(PlayState* play, Player* player, mmvr::Matrix& result) {
     return Muzzle(play, player, result);
 }
 bool InteractionsEligible(PlayState* play, Player* player) {
-    return Eligible(play, player);
+    // Keep tracking/Muzzle's eligibility independent: hand/socket rendering must
+    // continue during travel, while physical actions yield to the native pull.
+    return Eligible(play, player) && !MMVR_HookshotPullActive(player);
 }
 XrVector3f InteractionHead() {
     return { head.x, head.y, head.z };
